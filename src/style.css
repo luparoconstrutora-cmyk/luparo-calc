@@ -276,3 +276,32 @@ button,a,.k,.tile{-webkit-tap-highlight-color:transparent;user-select:none;-webk
 #p-calculadora .keys .k.op{color:light-dark(#0e2147,#cfe0ff)}
 .acts .ol{border-color:light-dark(var(--navy),#9cc2ff);color:light-dark(var(--navy),#cfe0ff)}
 button.add{color:light-dark(var(--navy2),#cfe0ff)}
+/* calculadora · seletor suspenso e peças no visor */
+.cxsel{position:relative;margin:0 0 10px;z-index:6}
+#cxSelBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 16px 8px 18px;border:0;border-radius:18px;background:light-dark(#fff,#16243b);color:var(--ink);box-shadow:0 6px 16px -10px rgba(14,33,71,.45);text-align:left}
+#cxSelBtn span{display:flex;flex-direction:column;line-height:1.15}
+#cxSelBtn b{font:700 20px Barlow,sans-serif}
+#cxSelBtn small{font:500 13px Barlow,sans-serif;color:var(--mut)}
+#cxSelBtn svg{width:24px;height:24px;flex:none;color:var(--or);transition:transform .15s}
+#cxSelBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.cxpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 18px 40px -14px rgba(14,33,71,.55);max-height:min(70vh,520px);overflow:auto}
+.cxpanel[hidden]{display:none}
+.cxopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cxoh{grid-column:1/-1;margin:6px 6px 0;font-size:12.5px;font-weight:700;color:var(--mut);text-transform:none}
+.cxopts button{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:600 16px Barlow,sans-serif;text-align:left;padding:6px 12px}
+.cxopts button i{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(14,33,71,.15)}
+.cxopts button.on{background:linear-gradient(180deg,#ff8a1f,#ea5a0c);border-color:transparent;color:#fff}
+.cxunit{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.cxunit .unit{margin:6px 0 4px;flex-wrap:wrap}.cxunit .unit span{display:none}
+#p-calculadora .cxm{display:none}
+.cxchips{display:flex;flex-wrap:wrap;gap:5px;max-height:78px;overflow-y:auto;margin:0 0 8px;position:relative;scrollbar-width:none;text-align:left}
+.cxchips::-webkit-scrollbar{display:none}
+.cxchips[hidden],.cxfoot[hidden]{display:none}
+.tc{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 4px 3px 9px;border-radius:9px;color:#0e2147;font:500 12.5px/1.25 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc b{font-weight:700}
+.tc button{min-height:24px;min-width:24px;padding:0 6px;border:0;border-radius:7px;background:rgba(14,33,71,.12);color:#0e2147;font:700 13px Barlow,sans-serif;line-height:1}
+.tc.arm{outline:2px solid #ff6b6b}.tc.arm button{background:#d92d2d;color:#fff}
+.cxfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14);position:relative;text-align:left}
+.cxfoot span{font-size:14px;color:#c9d6ec;line-height:1.25}.cxfoot b{color:#fff;font-size:17px}.cxfoot small{display:block;color:#9fb0cc;font-size:12px}
+.cxfoot button{min-height:38px;padding:4px 14px;border-radius:12px;border:0;background:#f58a1f;color:#fff;font:600 15px Barlow,sans-serif;white-space:nowrap}
+#p-calculadora.obra .cxd{padding-top:58px}

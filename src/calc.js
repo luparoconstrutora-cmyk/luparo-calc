@@ -27,7 +27,7 @@ const BKS='<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 2h18a3 3 0 0
 $('#keys').innerHTML=CK.map(([k,c])=>`<button class="k ${c||''}" data-ck="${k}" aria-label="${k==='⌫'?'Apagar':k==='±'?'Trocar sinal':k}">${k==='⌫'?BKS:k}</button>`).join('');
 $('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)cKey(b.dataset.ck)});
 $('#cxH').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.chc!==undefined){S.v.calcH=[];save();cRender();return}const h=(S.v.calcH||[])[+b.dataset.ch];if(h&&h.r!=='Erro'){CX=String(num(h.r.replace(/\./g,'').replace(',','.')));CDONE=true;cRender();window.scrollTo({top:0,behavior:'smooth'})}});
-$('#cxCopy').addEventListener('click',e=>copyTxt($('#cxV').textContent,e.currentTarget));
+$('#cxCopy').addEventListener('click',e=>copyTxt(cMode()!=='livre'&&tape().length?tapeTxt():$('#cxV').textContent,e.currentTarget));
 document.addEventListener('keydown',e=>{if(!$('#p-calculadora').classList.contains('on')||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey)return;const m={'*':'×','/':'÷','-':'−','+':'+','Enter':'=','=':'=','Backspace':'⌫','Escape':'C','Delete':'C','%':'%',',':',','.':','}[e.key]||(/^\d$/.test(e.key)?e.key:null);if(m){e.preventDefault();cKey(m)}});
 /* ---------- calculadora de peças (modo obra) ---------- */
 let PV={},PI=0,CUR='',PDONE=false,PCONF=false;
@@ -50,23 +50,31 @@ function pKey(k){const t=cMode(),F=CF(t);if(k!=='='&&k!=='+')PCONF=false;
 function pRender(){const t=cMode(),F=CF(t);const parts=F.map(([k,l,u],i)=>{const cur=i===PI&&!PDONE,v=cur?CUR:PV[k];if(i>PI&&v===undefined)return null;return (v===undefined||v===''?(cur?'▌':'—'):(cur?String(v).replace('.',','):dv(t,k,v))+(i===PI&&!PDONE?'▌':''))+' '+u}).filter(Boolean);
  if(PDONE){const it=tape()[tape().length-1];$('#cxE').textContent=CT[t].n+' '+tape().filter(x=>x.t===t).length+': '+parts.join(' × ');$('#cxV').textContent='= '+f(it.v,3)+' m³';$('#cxV').classList.remove('pre')}
  else{if(!$('#cxE').textContent.startsWith('Falta'))$('#cxE').textContent=CT[t].n+' · digite '+F[PI][1].toLowerCase()+' ('+F[PI][2]+')'+(PI<F.length-1?'  então ×':'  e =');$('#cxV').textContent=parts.join(' × ');$('#cxV').classList.add('pre')}}
-function renderTape(){const L=tape(),pe=N('perdaC'),tot=L.reduce((a,x)=>a+(x.v||0),0);const cnt={};$('#cxT').innerHTML=cMode()!=='livre'&&L.length?`Total ${L.length} peça${L.length>1?'s':''}: <b>${f(tot,3)} m³</b>`:'';
- $('#cxTape').innerHTML=L.length?L.map((x,i)=>{cnt[x.t]=(cnt[x.t]||0)+1;const F=CF(x.t).filter(([k])=>k!=='q');return `<div class="li"><div><b>${CT[x.t].n} ${cnt[x.t]}</b><small>${F.map(([k,l,u])=>esc(dv(x.t,k,x[k]))+' '+u).join(' × ')}${num(x.q)>1?' · '+f(num(x.q),0)+'×':''}</small></div><b class="v">${f(x.v,3)} m³</b><span></span><button class="x" data-tx="${i}" aria-label="Excluir">×</button></div>`}).join('')+`<div class="tot"><span>Total</span><span>${f(tot,3)} m³</span></div><p class="extra">Com ${f(pe,1)}% de perda: <b>${f(tot*(1+pe/100),2)} m³</b></p><div class="acts"><button class="pri full" data-tsend>Lançar no Concreto e ver materiais</button><button class="ol full" data-tcopy>Copiar lista</button></div>`:'<p class="empty">Escolha a peça acima, digite as medidas separando com ×, e toque em =. Toque em + para a próxima peça.</p>'}
-function setMode(m){S.v.cxMode=m;save();pReset();CX='';CDONE=false;$('#cxE').textContent='';cRender()}
+const TCOR={laje:'#cfe2ff',viga:'#ffdcbc',pilar:'#d3f0c9',sapata:'#f6d3ee',baldrame:'#fff0a8',piso:'#cdeeee',broca:'#e2d9ff'};
+const tapeTxt=()=>{const L=tape(),cnt={};return ['LUPARO · Cubicagem rápida',...L.map(x=>{cnt[x.t]=(cnt[x.t]||0)+1;return CT[x.t].n+' '+cnt[x.t]+': '+CF(x.t).filter(([k])=>k!=='q').map(([k,l,u])=>dv(x.t,k,x[k])+' '+u).join(' × ')+(num(x.q)>1?' · '+x.q+'×':'')+' = '+f(x.v,3)+' m³'}),'Total: '+f(L.reduce((a,x)=>a+x.v,0),3)+' m³'].join('\n')};
+function renderTape(){const L=tape(),pe=N('perdaC'),tot=L.reduce((a,x)=>a+(x.v||0),0),cnt={},obra=cMode()!=='livre';
+ const ch=$('#cxChips'),ft=$('#cxFoot');if(!ch)return;
+ ch.innerHTML=obra&&L.length?L.map((x,i)=>{cnt[x.t]=(cnt[x.t]||0)+1;const F=CF(x.t).filter(([k])=>k!=='q');const ab=CT[x.t].n.slice(0,4)+'.';
+  return `<span class="tc" style="background:${TCOR[x.t]||'#e6edf7'}"><b>${CT[x.t].n} ${cnt[x.t]}</b> ${F.map(([k])=>esc(dv(x.t,k,x[k]))).join('×')}${num(x.q)>1?' ·'+f(num(x.q),0)+'×':''} = <b>${f(x.v,2)}</b><button data-tx="${i}" aria-label="Excluir ${CT[x.t].n} ${cnt[x.t]}">×</button></span>`}).join(''):'';
+ ch.hidden=!(obra&&L.length);
+ ft.innerHTML=obra&&L.length?`<span>Total ${L.length} peça${L.length>1?'s':''}: <b>${f(tot,2)} m³</b> <small>c/ ${f(pe,0)}% perda ${f(tot*(1+pe/100),2)}</small></span><button data-tsend>Materiais ›</button>`:'';
+ ft.hidden=!(obra&&L.length);requestAnimationFrame(()=>{ch.scrollTop=ch.scrollHeight})}
+function setMode(m){S.v.cxMode=m;save();pReset();CX='';CDONE=false;$('#cxE').textContent='';cxPanel(false);cRender()}
+function cxPanel(open){const p=$('#cxPanel'),b=$('#cxSelBtn');if(!p)return;p.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
 const _cRender=cRender;cRender=function(){const m=cMode();renderUnit();$$('#cxModes button').forEach(b=>b.classList.toggle('on',b.dataset.cm===m));document.getElementById('p-calculadora').classList.toggle('obra',m!=='livre');
+ $('#cxSelTxt').textContent=m==='livre'?'Calculadora comum':CT[m].n;$('#cxSelSub').textContent=m==='livre'?'contas do dia a dia':'seção em '+(UN()==='cm'?'centímetros':'metros');
  $$('#keys .k').forEach(b=>b.classList.toggle('off',m!=='livre'&&['−','÷','%','±'].includes(b.dataset.ck)));
  if(m==='livre')_cRender();else pRender();renderTape();fitCx()};
 const _cKey=cKey;cKey=function(k){if(cMode()==='livre')return _cKey(k);if(!k.startsWith('Falta'))$('#cxE').textContent='';pKey(k)};
-$('#cxModes').innerHTML=`<button data-cm="livre">Comum</button>`+Object.entries(CT).map(([k,c])=>`<button data-cm="${k}">${c.n}</button>`).join('');
+$('#cxModes').innerHTML=`<p class="cxoh">Calculadora</p><button data-cm="livre"><i style="background:#e6edf7"></i>Comum</button><p class="cxoh">Peças de concreto (volume)</p>`+Object.entries(CT).map(([k,c])=>`<button data-cm="${k}"><i style="background:${TCOR[k]}"></i>${c.n}</button>`).join('');
 $('#cxModes').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b)setMode(b.dataset.cm)});
+$('#cxSelBtn').addEventListener('click',e=>{e.stopPropagation();cxPanel($('#cxPanel').hidden)});
+document.addEventListener('click',e=>{const p=$('#cxPanel');if(p&&!p.hidden&&!e.target.closest('#cxPanel,#cxSelBtn'))cxPanel(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cxPanel(false)});
 function clrArm(b,lab,fn){if(!b)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar?';setTimeout(()=>{b.dataset.arm='';b.textContent=lab},2500);return}b.dataset.arm='';b.textContent=lab;fn()}
 $('#cxClr').addEventListener('click',e=>clrArm(e.currentTarget.querySelector('span'),'Limpar tudo',()=>{if(cMode()==='livre'){CX='';CDONE=false}else{S.v.tape=[];save();pReset()}cRender()}));
-$('#cxTapeCard').addEventListener('click',e=>{const b=e.target.closest('[data-tclr2]');if(b)clrArm(b,'Limpar',()=>{S.v.tape=[];save();pReset();cRender()})});
-$('#cxTape').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=tape();
- if(d.tx!==undefined){L.splice(+d.tx,1);save();renderTape()}
- else if(d.tclr!==undefined){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar';setTimeout(()=>{b.dataset.arm='';b.textContent='Limpar'},2500);return}S.v.tape=[];save();pReset();cRender()}
- else if(d.tcopy!==undefined){const cnt={};copyTxt(['LUPARO · Cubicagem rápida',...L.map(x=>{cnt[x.t]=(cnt[x.t]||0)+1;return CT[x.t].n+' '+cnt[x.t]+': '+CF(x.t).filter(([k])=>k!=='q').map(([k,l,u])=>dv(x.t,k,x[k])+' '+u).join(' × ')+(num(x.q)>1?' · '+x.q+'×':'')+' = '+f(x.v,3)+' m³'}),'Total: '+f(L.reduce((a,x)=>a+x.v,0),3)+' m³'].join('\n'),b)}
- else if(d.tsend!==undefined){L.forEach(x=>{const {v,...r}=x;S.rows.conc.push(r)});S.v.tape=[];save();pReset();calc();renderSeg();renderConc();cRender();go('concreto')}});
+$('#cxChips').addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(!b)return;const c=b.closest('.tc');if(c.dataset.arm!=='1'){c.dataset.arm='1';c.classList.add('arm');b.textContent='excluir?';setTimeout(()=>{if(c.isConnected){c.dataset.arm='';c.classList.remove('arm');b.textContent='×'}},2500);return}tape().splice(+b.dataset.tx,1);save();renderTape()});
+$('#cxFoot').addEventListener('click',e=>{if(!e.target.closest('[data-tsend]'))return;tape().forEach(x=>{const {v,...r}=x;S.rows.conc.push(r)});S.v.tape=[];save();pReset();calc();renderSeg();renderConc();cRender();go('concreto')});
 
 /* ---------- visor: diminui a fonte quando o número é grande ---------- */
 function fitEl(el,min){if(!el)return;el.style.fontSize='';el.style.whiteSpace='nowrap';const w=el.clientWidth;if(!w)return;let fs=parseFloat(getComputedStyle(el).fontSize);
