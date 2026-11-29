@@ -52,7 +52,9 @@ html=f'''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 {rd('style.css')}
-</style></head><body>
+</style>
+__FALLBACK__
+</head><body>
 {''.join(panes).replace('__CURVE__',CURVE)}
 <div class="sumbar" id="sumbar" hidden><span id="sbT"></span><button id="sbGo">Ver resultado</button></div>
 <nav class="nav" aria-label="Navegação"><a href="#inicio"><span data-ic="home"></span>Início</a><a href="#calculadora"><span data-ic="calc"></span>Calculadora</a><a href="#historico"><span data-ic="hist"></span>Histórico</a><a href="#tracos"><span data-ic="traco"></span>Traços</a></nav>
@@ -61,6 +63,7 @@ html=f'''<!DOCTYPE html>
 </script>
 </body></html>'''
 # icon fill
+html=html.replace('__FALLBACK__','<script>'+rd('fallback.js')+'</script>')
 html=html.replace("/* ---------- capa ---------- */","/* ---------- capa ---------- */\n$$('[data-art]').forEach(el=>el.innerHTML=art(el.dataset.art));$$('[data-ic]').forEach(el=>{el.outerHTML=IC[el.dataset.ic]||''});")
 os.makedirs(os.path.join(D,'out'),exist_ok=True)
 open(os.path.join(D,'out','claude.html'),'w',encoding='utf-8').write(html)

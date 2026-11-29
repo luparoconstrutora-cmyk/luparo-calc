@@ -24,10 +24,10 @@ try{const j=JSON.parse(localStorage.getItem('luparo-calc-v1')||'null');if(j&&j.v
 for(const k in ROWS) if(!Array.isArray(S.rows[k])) S.rows[k]=JSON.parse(JSON.stringify(SAMPLE[k]||(ROWS[k].def?[ROWS[k].def]:[])));
 if(!S.v.pSel||typeof S.v.pSel!=='object') S.v.pSel={};
 /* tira os valores de exemplo que vinham nas versões antigas */
-if(!S.v.semEx){const EX={corte:[['Viga V1','10','420','8'],['Viga V2','10','310','8'],['Arranque','10','150','12']],parede:[['Paredes externas','32','2.8','1'],['Paredes internas','18','2.8','1']],vao:[['Portas','0.8','2.1','5'],['Janelas','1.2','1.0','4']],amb:[['Sala e cozinha','6','5','1'],['Quartos','3','3','2']]};
+if(!S.v.semEx){try{const EX={corte:[['Viga V1','10','420','8'],['Viga V2','10','310','8'],['Arranque','10','150','12']],parede:[['Paredes externas','32','2.8','1'],['Paredes internas','18','2.8','1']],vao:[['Portas','0.8','2.1','5'],['Janelas','1.2','1.0','4']],amb:[['Sala e cozinha','6','5','1'],['Quartos','3','3','2']]};
  for(const k in EX)if(Array.isArray(S.rows[k]))S.rows[k]=S.rows[k].filter(r=>!EX[k].some(e=>e[0]===r.desc&&Object.values(r).slice(1).join('|')===e.slice(1).join('|')));
- for(const k in ROWS)if(Array.isArray(S.rows[k]))S.rows[k]=S.rows[k].filter(r=>ROWS[k].val(r)>0||k==='conc'||k==='est');
- [['betVol','3'],['tComp','10'],['tProj','4'],['bCinta','40'],['pPer','40'],['pVaos','8']].forEach(([k,v])=>{if(String(S.v[k])===v)S.v[k]=''});S.v.semEx=1;try{localStorage.setItem('luparo-calc-v1',JSON.stringify(S))}catch(e){}}
+ for(const k in ROWS)if(Array.isArray(S.rows[k]))S.rows[k]=S.rows[k].filter(r=>k==='conc'||k==='est'||ROWS[k].val(r)>0);
+ [['betVol','3'],['tComp','10'],['tProj','4'],['bCinta','40'],['pPer','40'],['pVaos','8']].forEach(([k,v])=>{if(String(S.v[k])===v)S.v[k]=''});}catch(e){}S.v.semEx=1;try{localStorage.setItem('luparo-calc-v1',JSON.stringify(S))}catch(e){}}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('luparo-calc-v1',JSON.stringify(S))}catch(e){}},300)};
 const V=k=>S.v[k], N=k=>num(S.v[k]);
 
