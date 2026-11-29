@@ -15,7 +15,7 @@ def head(t,p):
     return f'''<header class="mh"><div class="in"><button class="ib" data-back aria-label="Voltar"><span data-ic="back"></span></button><div><h2>{t}</h2><p>{p}</p></div><button class="ib" data-go="inicio" aria-label="Início"><span data-ic="home"></span></button></div>__CURVE__</header>'''
 CURVE='<svg class="curve" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q200 -6 400 22V46H0Z" fill="var(--bg)"/><path d="M0 30Q120 8 230 10" stroke="#f58a1f" stroke-width="4" fill="none"/></svg>'
 TIT={'estribos':('Estribos','Quantidade, corte e peso da armadura'),'corte':('Corte de ferragem','Plano de corte nas barras de 12 m'),'blocos':('Alvenaria','Blocos por m², canaletas e argamassa'),'betoneira':('Betoneira','Betonadas pelo traço, em baldes de 18 L'),'tracos':('Traços','Padrão Luparo por saco e balde'),'pintura':('Pintura','Tinta, seladora, massa corrida e grafiato'),'piso':('Pisos cerâmicos','Caixas, argamassa, rejunte e nivelador'),'telhado':('Telhado','Telhas por m² e tamanhos padrão')}
-EXTRA={'estribos':'<button class="pri full" data-send="estribos">Mandar para o corte</button>','blocos':'<button class="pri full" data-send="blocos">Argamassa na betoneira</button>','betoneira':'<button class="full" data-go="tracos">Ver traços</button>','corte':'<button class="full" data-clear="corte">Limpar</button>'}
+EXTRA={'estribos':'<button class="pri full" data-send="estribos">Mandar para o corte</button>','blocos':'<button class="pri full" data-send="blocos">Argamassa na betoneira</button>','betoneira':'<button class="full" data-go="tracos">Ver traços</button>'}
 AM={'estribos':'estribos','corte':'corte','blocos':'blocos','betoneira':'betoneira','pintura':'pintura','piso':'cer','telhado':'telhado'}
 panes=[]
 panes.append(f'''<section class="pane" id="p-inicio"><header class="hero"><div class="in"><div><img src="data:image/png;base64,{logo}" alt="Luparo Engenharia e Construção"><h1>Calculadora de <em>Obra</em></h1><p>Do traço ao telhado: a conta certa da obra, na palma da mão.</p><button class="inst" id="instBtn" hidden>Instalar no computador</button></div><div id="bld"></div></div>{CURVE}</header>
@@ -27,13 +27,22 @@ panes.append(f'''<section class="pane" id="p-concreto">{head('Concreto','Calcule
  <div id="pf-conc"></div>
  <div class="card"><h3 class="hh">Peças lançadas<button class="sm" data-clear="conc">Limpar</button></h3><div id="pl-conc"></div></div>
  <div class="card"><div class="fields"><label>Perda de concreto (%)<input data-s="perdaC" value="10" inputmode="decimal"></label><label style="grid-column:span 2">Traço para os materiais<select data-s="concTraco" id="concTraco"></select></label></div></div>
- <button class="pri big-btn" data-calc="concreto"><span data-ic="calc"></span>Calcular</button>
 </div>{res('concreto','<button class="pri full" data-send="concreto">Calcular betoneiras</button>')}</div></div></section>''')
 for k in ['estribos','corte','blocos','betoneira','pintura','piso','telhado']:
     t,p=TIT[k]
-    panes.append(f'''<section class="pane" id="p-{k}">{head(t,p)}<div class="body"><div class="grid"><div><div class="artbox mini" data-art="{AM[k]}"></div>{P[k]['left']}</div>{res(k,EXTRA.get(k,''))}</div></div></section>''')
+    panes.append(f'''<section class="pane" id="p-{k}">{head(t,p)}<div class="body"><div class="grid"><div>{P[k]['left']}</div>{res(k,EXTRA.get(k,''))}</div></div></section>''')
 t,p=TIT['tracos']
-panes.append(f'''<section class="pane" id="p-tracos">{head(t,p)}<div class="body"><div class="artbox mini" data-art="tracos"></div><div class="grid">{P['tracos']['left']}</div></div></section>''')
+panes.append(f'''<section class="pane" id="p-tracos">{head(t,p)}<div class="body"><div class="grid">{P['tracos']['left']}</div></div></section>''')
+panes.append(f'''<section class="pane" id="p-reboco">{head('Reboco','Chapisco, emboço e reboco: argamassa e materiais')}<div class="body"><div class="grid"><div>
+ <div class="card"><h3>Serviço</h3><div class="fields">
+  <label style="grid-column:1/-1">Tipo<select data-s="rbTipo" id="rbTipo"><option value="chapisco">Chapisco</option><option value="emboco">Emboço</option><option value="reboco" selected>Reboco / massa fina</option><option value="unica">Massa única (interna)</option><option value="externo">Reboco externo</option></select></label>
+  <label>Espessura (cm)<input data-s="rbEsp" value="0,5" inputmode="decimal"></label>
+  <label>Perda (%)<input data-s="rbPerda" value="15" inputmode="decimal"></label>
+  <label style="grid-column:1/-1">Traço<select data-s="rbTraco" id="rbTraco"></select></label>
+ </div><p class="hint">Espessuras usuais: chapisco 0,5 cm · emboço 2 cm · reboco fino 0,5 cm · massa única 2 cm · externo 2,5 cm. Trocar o tipo preenche a espessura e o traço.</p></div>
+ <div id="pf-reb"></div>
+ <div class="card"><h3 class="hh">Paredes lançadas<button class="sm" data-clear="reb">Limpar</button></h3><div id="pl-reb"></div></div>
+</div>{res('reboco','<button class="pri full" data-send="reboco">Calcular betonadas</button>')}</div></div></section>''')
 panes.append(f'''<section class="pane" id="p-calculadora"><div class="body cxbody"><div class="cxwrap"><div class="cxtop"><div class="cxm" id="cxModes"></div><div class="unit cxu"></div><div class="cxd"><svg class="cxwm" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 56L52 18l44 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 36V14h10v30" fill="#fff"/><rect x="38" y="52" width="9" height="9" rx="2" fill="#fff"/><rect x="50" y="52" width="9" height="9" rx="2" fill="#fff"/><rect x="38" y="64" width="9" height="9" rx="2" fill="#fff"/><rect x="50" y="64" width="9" height="9" rx="2" fill="#fff"/></svg><div class="cxe" id="cxE"></div><div class="cxv" id="cxV" aria-live="polite">0</div><button class="cxc" id="cxCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button><button class="cxc cxl" id="cxClr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Limpar tudo</span></button><div class="cxt" id="cxT"></div></div><div class="keys" id="keys"></div></div><div class="card cxtp" id="cxTapeCard"><h3 class="hh">Peças calculadas<button class="sm" data-tclr2>Limpar</button></h3><div id="cxTape"></div></div><div class="cxrec"><h3 class="sec">Contas recentes</h3><div class="cxh" id="cxH"></div></div></div></div></section>''')
 panes.append(f'''<section class="pane" id="p-historico">{head('Histórico','Cálculos salvos da equipe')}<div class="body"><p class="status" id="histSt"></p><div class="tr-list" id="histList"></div></div></section>''')
 html=f'''<!DOCTYPE html>

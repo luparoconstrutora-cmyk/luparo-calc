@@ -1,10 +1,10 @@
 /* ---------- capa ---------- */
-const HOME=[['laje','Concreto','Laje, viga, pilar, sapata, baldrame e mais','concreto'],['calc','Calculadora','Contas rápidas do dia a dia','calculadora'],['estribos','Estribos','Quantidade e dimensões','estribos'],['corte','Corte de ferragem','Plano nas barras de 12 m','corte'],['blocos','Alvenaria','Paredes, blocos e argamassa','blocos'],['betoneira','Betoneira','Betonadas pelo traço','betoneira'],['tracos','Traços','Padrão Luparo por balde','tracos'],['pintura','Pintura','Tinta, massa, seladora, grafiato','pintura'],['cer','Pisos cerâmicos','Piso, argamassa, nivelador','piso'],['telhado','Telhado','Telhas, madeiramento, parafusos','telhado']];
+const HOME=[['laje','Concreto','Laje, viga, pilar, sapata, baldrame e mais','concreto'],['calc','Calculadora','Contas rápidas do dia a dia','calculadora'],['reboco','Reboco','Chapisco, emboço e reboco','reboco'],['estribos','Estribos','Quantidade e dimensões','estribos'],['corte','Corte de ferragem','Plano nas barras de 12 m','corte'],['blocos','Alvenaria','Paredes, blocos e argamassa','blocos'],['betoneira','Betoneira','Betonadas pelo traço','betoneira'],['tracos','Traços','Padrão Luparo por balde','tracos'],['pintura','Pintura','Tinta, massa, seladora, grafiato','pintura'],['cer','Pisos cerâmicos','Piso, argamassa, nivelador','piso'],['telhado','Telhado','Telhas, madeiramento, parafusos','telhado']];
 $('#bld').innerHTML=art('predio');
 $('#home').innerHTML=`<div class="tiles">${HOME.map(([a,n,d,go])=>`<a class="tile" href="#${go}"><span class="pic">${art(a)}</span><span><b>${n}</b><small>${d}</small></span><span class="go">${IC.chev}</span></a>`).join('')}</div>`;
 
 /* ---------- navegação ---------- */
-const TABS=['inicio','calculadora','concreto','estribos','corte','blocos','betoneira','tracos','pintura','piso','telhado','historico'];
+const TABS=['inicio','calculadora','reboco','concreto','estribos','corte','blocos','betoneira','tracos','pintura','piso','telhado','historico'];
 let navN=0;
 function show(){const h=location.hash.slice(1),k=TABS.includes(h)?h:'inicio';$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
  $$('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});window.scrollTo(0,0);navN++;RESVIS=false;updBar()}
@@ -13,7 +13,7 @@ addEventListener('hashchange',show);
 
 /* ---------- histórico ---------- */
 let HIST=[],histDb=false;
-const MODN={concreto:'Cubicagem',estribos:'Estribos',corte:'Corte de ferragem',blocos:'Alvenaria',betoneira:'Betoneira',pintura:'Pintura',piso:'Pisos cerâmicos',telhado:'Telhado'};
+const MODN={reboco:'Reboco',concreto:'Cubicagem',estribos:'Estribos',corte:'Corte de ferragem',blocos:'Alvenaria',betoneira:'Betoneira',pintura:'Pintura',piso:'Pisos cerâmicos',telhado:'Telhado'};
 function localHist(){try{return JSON.parse(localStorage.getItem('luparo-hist')||'[]')}catch(e){return []}}
 function renderHist(){const L=histDb?HIST:localHist();
  $('#histSt').textContent=histDb?'Cálculos salvos no banco da Luparo, visíveis para a equipe.':'Banco indisponível: cálculos salvos só neste aparelho.';
@@ -35,14 +35,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.pfok)pfOk(d.pfok);
  else if(d.pfx)pfCancel(d.pfx);
  else if(d.ed)pfEdit(d.ed,+d.i);
- else if(d.rm){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='?';b.setAttribute('aria-label','Confirmar exclusão');setTimeout(()=>{b.dataset.arm='';b.textContent='×'},2500);return}S.rows[d.rm].splice(+d.i,1);if(EDIT[d.rm]!=null)pfCancel(d.rm);save();calc();if(d.rm==='conc')renderSeg()}
+ else if(d.rm){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='?';b.setAttribute('aria-label','Confirmar exclusão');setTimeout(()=>{b.dataset.arm='';b.textContent='×'},2500);return}S.rows[d.rm].splice(+d.i,1);if(EDIT[d.rm]!=null)pfCancel(d.rm);save();calc();if(PF[d.rm])renderList(d.rm);if(d.rm==='conc')renderSeg()}
  else if(b.id==='sbGo'){const r=$('.pane.on .res');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(d.dupk){const r=S.rows[d.dupk][+d.i];if(r){S.rows[d.dupk].splice(+d.i+1,0,{...r,desc:''});renderRows(d.dupk);save();calc()}}
  else if(d.dup!==undefined){const r=S.rows.conc[+d.dup];if(r){S.rows.conc.splice(+d.dup+1,0,{...r,desc:''});renderConc();save();calc()}}
  else if(d.add){S.rows[d.add].push({...ROWS[d.add].def});renderRows(d.add);save();calc();const ins=$$(`#rows-${d.add} tbody tr:last-child input`);if(ins[0])ins[0].focus()}
  else if(d.del){S.rows[d.del].splice(+d.i,1);if(!S.rows[d.del].length&&ROWS[d.del].def)S.rows[d.del].push({...ROWS[d.del].def});renderRows(d.del);save();calc()}
  else if(d.clear){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar';setTimeout(()=>{b.dataset.arm='';b.textContent='Limpar'},3000);return}
-  d.clear.split(',').forEach(k=>{S.rows[k]=(k==='conc'||k==='est')?[]:ROWS[k].def?[{...ROWS[k].def}]:[];renderRows(k)});if(d.clear==='conc')renderConc();if(d.clear==='est')renderList('est');b.dataset.arm='';b.textContent='Limpar';save();calc()}
+  d.clear.split(',').forEach(k=>{S.rows[k]=PF[k]?[]:ROWS[k].def?[{...ROWS[k].def}]:[];renderRows(k)});if(d.clear==='conc')renderConc();if(d.clear==='est')renderList('est');b.dataset.arm='';b.textContent='Limpar';save();calc()}
  else if(d.share){const t=TXT[d.share]||'',box=$('#cb-'+d.share);if(await copyTxt(t,b)){box.innerHTML='<p class="toast">Resumo copiado: cole no WhatsApp ou e-mail.</p>'}else{box.innerHTML='<textarea class="copybox" readonly></textarea><p class="note">Selecione e copie o texto acima.</p>';const ta=box.querySelector('textarea');ta.value=t;ta.focus();ta.select()}}
  else if(d.save){const box=$('#sv-'+d.save);if(box.innerHTML&&box.querySelector('.row').style.display!=='none'){box.innerHTML='';return}
   box.innerHTML=`<div class="row"><input type="text" placeholder="Nome (ex.: Obra X · baldrames)" aria-label="Nome do cálculo"><button class="nv" data-sv="${d.save}">Salvar</button></div><p class="toast"></p>`;box.querySelector('input').focus()}
@@ -51,6 +51,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.back!==undefined){if(navN>1&&history.length>1)history.back();else go('inicio')}
  else if(d.go)go(d.go);
  else if(d.send==='concreto'){setS('betVol',CONC.toFixed(3));const c=TR.find(t=>t.id===V('concTraco'));if(c)setS('betTraco',c.id);save();calc();go('betoneira')}
+ else if(d.send==='reboco'){setS('betVol',RBV.toFixed(3));if(V('rbTraco'))setS('betTraco',V('rbTraco'));save();calc();go('betoneira')}
  else if(d.send==='blocos'){setS('betVol',ARG.toFixed(3));const c=TR.find(t=>t.tipo==='Argamassa');if(c){setS('betTraco',c.id)}save();calc();go('betoneira')}
  else if(d.send==='estribos'&&EST){EST.rows.forEach(e=>{if(e.NT>0)S.rows.corte.push({desc:'Estribo '+e.desc,phi:String(e.phi),comp:e.comp.toFixed(1),q:String(e.NT)});if(e.nl>0&&e.cl>0)S.rows.corte.push({desc:'Long. '+e.desc,phi:String(e.pl),comp:e.cl.toFixed(0),q:String(e.nl)})});
   S.rows.corte=S.rows.corte.filter(r=>r.comp!==''||r.desc!=='');renderRows('corte');save();calc();go('corte')}

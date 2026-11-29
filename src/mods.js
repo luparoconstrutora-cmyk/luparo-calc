@@ -66,7 +66,7 @@ const REF_TR=[
  {id:'ref-magro',nome:'Concreto magro (lastro)',tipo:'Concreto',uso:'Lastro de fundo de vala e sapata',cim:1,cal:0,are:8,bri:11,agu:36,ads:[],ren:0},
  {id:'ref-contra',nome:'Contrapiso',tipo:'Contrapiso',uso:'Contrapiso e regularização',cim:1,cal:0,are:7,bri:0,agu:22,ads:[],ren:0},
  {id:'ref-assent',nome:'Argamassa de assentamento de blocos',tipo:'Argamassa',uso:'Alvenaria de bloco',cim:1,cal:0,are:8,bri:0,agu:30,ads:[{n:'Vedalit',q:150,u:'ml'}],ren:0},
- {id:'ref-reboco',nome:'Reboco / emboço',tipo:'Argamassa',uso:'Revestimento interno e externo',cim:1,cal:1,are:9,bri:0,agu:32,ads:[{n:'Vedalit',q:150,u:'ml'}],ren:0},
+ {id:'ref-reboco',nome:'Reboco / emboço',tipo:'Argamassa',uso:'Revestimento interno e externo (Vedalit no lugar da cal)',cim:1,cal:0,are:9,bri:0,agu:32,ads:[{n:'Vedalit',q:150,u:'ml'}],ren:0},
  {id:'ref-imper',nome:'Argamassa impermeável (baldrame)',tipo:'Argamassa',uso:'Respaldo e laterais do baldrame',cim:1,cal:0,are:6,bri:0,agu:24,ads:[{n:'Vedacit',q:1,u:'L'}],ren:0},
  {id:'ref-chap',nome:'Chapisco',tipo:'Chapisco',uso:'Base para reboco',cim:1,cal:0,are:6,bri:0,agu:26,ads:[],ren:0},
  {id:'ref-graute',nome:'Graute para bloco estrutural',tipo:'Graute',uso:'Pontos de graute e canaletas (brita 0)',cim:1,cal:0,are:3,bri:4,agu:24,ads:[],ren:0}
@@ -179,3 +179,19 @@ function cTelhado(){
  out('telhado',{title:'Telhado · '+t.n,cap:t.n,big:f(big,0),unit,items,html,note,txt});
 }
 
+
+/* ---------- reboco / emboço / chapisco ---------- */
+const RB_ESP={chapisco:0.5,emboco:2,reboco:0.5,unica:2,externo:2.5},RB_N={chapisco:'Chapisco',emboco:'Emboço',reboco:'Reboco / massa fina',unica:'Massa única',externo:'Reboco externo'};
+let RBV=0;
+const rbList=()=>{const L=TR.filter(t=>t.tipo==='Argamassa'||t.tipo==='Chapisco');return L.length?L:TR};
+function pickRbTraco(tipo){const L=rbList();const want=tipo==='chapisco'?(t=>t.tipo==='Chapisco'):tipo==='externo'?(t=>/imperme/i.test(t.nome)||/reboco/i.test(t.nome)):(t=>/reboco|embo/i.test(t.nome));const c=L.find(want)||L.find(t=>t.tipo==='Argamassa')||L[0];if(c)setS('rbTraco',c.id)}
+function fillRbSel(){const sel=$('#rbTraco');if(!sel)return;const L=rbList(),cur=V('rbTraco');sel.innerHTML=L.map(t=>`<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('');
+ if(L.some(t=>t.id===cur))sel.value=cur;else{pickRbTraco(V('rbTipo')||'reboco');sel.value=V('rbTraco')||''}}
+function cReboco(){const A=sum('reb'),esp=N('rbEsp')/100,pe=N('rbPerda'),vol=A*esp*(1+pe/100);RBV=vol;const tipo=V('rbTipo')||'reboco';
+ const tr=TR.find(x=>x.id===V('rbTraco'))||rbList()[0];const items=[['Área a revestir',f(A,2)+' m²'],['Espessura',f(esp*100,1)+' cm'],['Volume de argamassa (com '+f(pe,0)+'% de perda)',f(vol,3)+' m³',1]];let html='',txt=[];
+ if(tr&&vol>0){const m=vol*1000/rendL(tr),q=x=>num(x)*m,cim=ceil(q(tr.cim)),are=q(tr.are),ads=(tr.ads||[]).filter(a=>a&&a.n&&num(a.q));
+  items.push(['Massadas de 1 saco (traço '+esc(tr.nome)+')',f(m,1)]);
+  const ad=ads[0];html=`<h4>Materiais necessários</h4><div class="mats"><div>${MAT.cim}<span>Cimento</span><b>${cim} sacos</b><small>(50 kg)</small></div><div>${MAT.are}<span>Areia</span><b>${f(are*BALDE/1000,2)} m³</b><small>${f(are,0)} baldes</small></div><div>${MAT.adt}<span>${ad?esc(ad.n):'Água'}</span><b>${ad?f(q(ad.q)*(ad.u==='ml'?0.001:1),1)+' '+(ad.u==='ml'?'L':esc(ad.u)):f(q(tr.agu),0)+' L'}</b><small>${ad?'aditivo':'aprox.'}</small></div></div><p class="extra">Água ≈ ${f(q(tr.agu),0)} L${num(tr.cal)?' · cal '+f(q(tr.cal),1)+' sacos':''}${ads.slice(1).map(a=>' · '+esc(a.n)+' '+f(q(a.q),1)+' '+esc(a.u||'')).join('')}</p>`;
+  txt=['Cimento: '+cim+' sacos','Areia: '+f(are*BALDE/1000,2)+' m³ ('+f(are,0)+' baldes)',...ads.map(a=>a.n+': '+f(q(a.q),1)+' '+a.u),'Água: '+f(q(tr.agu),0)+' L']}
+ out('reboco',{title:RB_N[tipo]||'Reboco',cap:(RB_N[tipo]||'Reboco')+' em '+f(A,1)+' m²',big:f(vol,2),unit:'m³ de argamassa',items,html,txt,bar:f(A,1)+' m² de parede',note:A>0?'Volume = área × espessura. Parede fora de prumo gasta mais: aumente a perda. Rendimento do traço estimado até você informar o medido na obra.':'Lance as paredes para calcular.'});
+}

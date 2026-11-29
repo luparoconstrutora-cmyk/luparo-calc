@@ -13,7 +13,7 @@ $('#tf-save').onclick=async()=>{const t=tfRead();if(!t.nome){$('#tf-err').textCo
 function renderTr(){
  $('#trList').innerHTML=TR.map(t=>`<div class="tr"><h4>${esc(t.nome)}<span class="tag">${esc(t.tipo)}</span></h4>${t.uso?`<p class="m">${esc(t.uso)}</p>`:''}<p>${compTxt(t).map(esc).join(' · ')}</p><p class="m">Rende ${f(rendL(t),0)} L por massada (${f(rendL(t)/1000,3)} m³) · ${num(t.ren)>0?'medido na obra':'estimado'} · ${f(1000/rendL(t),1)} sacos de cimento por m³</p>${trRef?'':`<div class="b"><button data-te="${esc(t.id)}">Editar</button><button data-td="${esc(t.id)}">Excluir</button></div>`}</div>`).join('')||'<p>Nenhum traço cadastrado.</p>';
  $('#trSeed').innerHTML=trRef&&DB?'<div class="card" style="margin-top:12px"><p style="margin:0 0 8px">O banco ainda está vazio. Esses são traços de referência; grave no banco para editar e usar como padrão da Luparo.</p><button class="pri" id="seedTr">Gravar traços de referência</button></div>':'';
- fillBetSel();fillConcSel();cBet();cConcreto();
+ fillBetSel();fillConcSel();fillRbSel();cBet();cConcreto();cReboco();
 }
 async function seed(col,arr,b){b.disabled=true;try{for(const x of arr){const {id,...rest}=x;await DB.collection(col).doc(id.replace('ref-','p-')).set({...rest,atualizado:new Date().toISOString()})}}catch(err){alertDb(err)}b.disabled=false}
 
