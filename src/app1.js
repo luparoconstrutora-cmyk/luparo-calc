@@ -4,6 +4,7 @@ const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&
 function out(id,o){
  $('#r-'+id).innerHTML=`<div class="cap">${o.cap}</div><div class="big">${o.big}<small>${o.unit||''}</small></div>${o.chip||''}${(o.items||[]).map(([l,v,s])=>`<div class="it${s?' s':''}"><span>${l}</span><b>${v}</b></div>`).join('')}${o.html||''}${o.note?`<p class="note">${o.note}</p>`:''}`;
  TXT[id]=['LUPARO · '+strip(o.title),strip(o.cap)+': '+strip(o.big)+' '+strip(o.unit||''),...(o.items||[]).map(([l,v])=>strip(l)+': '+strip(v)),...(o.txt||[])].join('\n');
+ if(typeof animBig==='function')animBig(id,o.big);
  LAST[id]={big:strip(o.big),unit:strip(o.unit||''),title:strip(o.title),cap:strip(o.cap),bar:o.bar||''};if(typeof updBar==='function')updBar();
 }
 

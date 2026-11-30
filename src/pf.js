@@ -29,7 +29,7 @@ function pfOk(key){const P=PF[key],t=P.type(),d=draft(key),v=P.val({...d,t}),msg
  const item={...d,t},nm=P.name(t)+(d.desc?' '+d.desc:''),fem=P.gen(t)==='f';let i;
  if(EDIT[key]!=null){i=EDIT[key];S.rows[key][i]=item;EDIT[key]=null}else{S.rows[key].push(item);i=S.rows[key].length-1}
  const was=EDIT[key]===null&&item!==undefined;S.v.dr[key+':'+t]={...d,desc:nextName(d.desc)};FLASH[key]=i;
- renderPF(key);save();calc();renderList(key);const m=$('#pft-'+key);m.className='toast';m.textContent=`✓ ${nm} ${fem?'lançada':'lançado'}. Total: ${P.tot(S.rows[key])}`;}
+ renderPF(key);save();calc();renderList(key);const m=$('#pft-'+key);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}m.className='toast';m.textContent=`✓ ${nm} ${fem?'lançada':'lançado'}. Total: ${P.tot(S.rows[key])}`;}
 function pfEdit(key,i){const r=S.rows[key][i];if(!r)return;if(key==='conc'){S.v.concTipo=r.t;renderSeg();renderArt()}const P=PF[key];if(P.setT&&r.t)P.setT(r.t);S.v.dr[key+':'+P.type()]={...r};EDIT[key]=i;renderPF(key);renderList(key);$('#pf-'+key).scrollIntoView({behavior:'smooth',block:'start'})}
 function pfCancel(key){const P=PF[key],t=P.type();EDIT[key]=null;S.v.dr[key+':'+t]={desc:'',...P.def(t)};renderPF(key);save()}
 function renderList(key){const P=PF[key],L=S.rows[key];const fl=FLASH[key];FLASH[key]=null;

@@ -1,6 +1,6 @@
 /* ---------- capa ---------- */
 const HOME=[['laje','Concreto','Laje, viga, pilar, sapata, baldrame e mais','concreto'],['calc','Calculadora','Contas rápidas do dia a dia','calculadora'],['reboco','Reboco','Chapisco, emboço e reboco','reboco'],['estribos','Estribos','Quantidade e dimensões','estribos'],['corte','Corte de ferragem','Plano nas barras de 12 m','corte'],['blocos','Alvenaria','Paredes, blocos e argamassa','blocos'],['betoneira','Betoneira','Betonadas pelo traço','betoneira'],['tracos','Traços','Padrão Luparo por balde','tracos'],['pintura','Pintura','Tinta, massa, seladora, grafiato','pintura'],['cer','Pisos cerâmicos','Piso, argamassa, nivelador','piso'],['telhado','Telhado','Telhas, madeiramento, parafusos','telhado']];
-$('#bld').innerHTML=art('predio');
+
 
 
 /* ---------- navegação ---------- */
@@ -36,7 +36,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.pfx)pfCancel(d.pfx);
  else if(d.ed)pfEdit(d.ed,+d.i);
  else if(d.rm){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='?';b.setAttribute('aria-label','Confirmar exclusão');setTimeout(()=>{b.dataset.arm='';b.textContent='×'},2500);return}S.rows[d.rm].splice(+d.i,1);if(EDIT[d.rm]!=null)pfCancel(d.rm);save();calc();if(PF[d.rm])renderList(d.rm);if(d.rm==='conc')renderSeg()}
- else if(b.id==='sbGo'){const r=$('.pane.on .res');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(b.id==='sbGo'){if(typeof openSheet==='function')openSheet();else{const r=$('.pane.on .res');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}}
  else if(d.dupk){const r=S.rows[d.dupk][+d.i];if(r){S.rows[d.dupk].splice(+d.i+1,0,{...r,desc:''});renderRows(d.dupk);save();calc()}}
  else if(d.dup!==undefined){const r=S.rows.conc[+d.dup];if(r){S.rows.conc.splice(+d.dup+1,0,{...r,desc:''});renderConc();save();calc()}}
  else if(d.add){S.rows[d.add].push({...ROWS[d.add].def});renderRows(d.add);save();calc();const ins=$$(`#rows-${d.add} tbody tr:last-child input`);if(ins[0])ins[0].focus()}

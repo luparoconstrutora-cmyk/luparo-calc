@@ -260,29 +260,59 @@ ART2.eletrica=`<svg viewBox="0 0 120 84" aria-hidden="true" stroke="var(--sk)" s
 ART2.hidraulica=`<svg viewBox="0 0 120 84" aria-hidden="true" stroke-linejoin="round" fill="none"><path d="M10 26h50a14 14 0 0 1 14 14v36" stroke="#1f56b8" stroke-width="12"/><path d="M10 26h50a14 14 0 0 1 14 14v36" stroke="#7fb6ff" stroke-width="4"/><rect x="34" y="14" width="12" height="24" rx="2" fill="#f58a1f" stroke="var(--sk)" stroke-width="1.4"/><path d="M40 14V6h14" stroke="var(--sk)" stroke-width="3"/><path d="M98 50c0 8-5 12-8 12s-8-4-8-12c0-6 8-16 8-16s8 10 8 16z" fill="#7fb6ff" stroke="#1f56b8" stroke-width="1.4"/></svg>`;
 ART2.materiais=`<svg viewBox="0 0 120 84" aria-hidden="true" stroke="var(--sk)" stroke-width="1.6" stroke-linejoin="round"><rect x="32" y="8" width="56" height="72" rx="6" fill="var(--it)"/><rect x="48" y="4" width="24" height="10" rx="3" fill="var(--navy)"/>${[24,38,52,66].map(y=>`<path d="M42 ${y}h6" stroke="#f58a1f" stroke-width="3"/><path d="M54 ${y}h24" stroke="var(--ir)" stroke-width="3"/>`).join('')}</svg>`;
 
-/* ---------- tela inicial: etapas, busca e mais usados ---------- */
+/* ---------- tela inicial: saudação, continuar, etapas, busca e mais usados ---------- */
 const HOMEG=[
- ['Fundação e estrutura',[['laje','Concreto','Laje, viga, pilar, sapata, baldrame','concreto'],['escav','Escavação e aterro','Valas, cavas, caçambas de terra','escavacao'],['malha','Malha e armadura','Tela soldada da laje e barras da fundação','malha'],['lpre','Laje pré-moldada','Vigotas, lajotas ou EPS e capa','lpre'],['escada','Escada','Degraus, concreto e ferragem','escada'],['estribos','Estribos','Quantidade e dimensões','estribos'],['corte','Corte de ferragem','Plano nas barras de 12 m','corte']]],
- ['Alvenaria e revestimento',[['blocos','Alvenaria','Paredes, blocos e argamassa','blocos'],['reboco','Reboco','Chapisco, emboço e reboco','reboco'],['imper','Impermea\u00adbilização','Manta, polimérica, emulsão','imper'],['azulejo','Azulejo de parede','Caixas, argamassa e rejunte','azulejo'],['cer','Pisos cerâmicos','Piso, argamassa, nivelador','piso'],['pintura','Pintura','Tinta, massa, seladora, grafiato','pintura']]],
- ['Cobertura e forro',[['telhado','Telhado','Telhas, madeiramento, parafusos','telhado'],['forro','Forro de drywall','Placas, perfis, parafusos e massa','forro']]],
- ['Instalações',[['eletrica','Elétrica','Fios, eletrodutos e caixas por ponto','eletrica'],['hidraulica','Hidráulica','Tubos por trecho e conexões','hidraulica']]],
- ['Ferramentas e cadastros',[['betoneira','Betoneira','Betonadas pelo traço','betoneira'],['calc','Calculadora','Contas rápidas do dia a dia','calculadora'],['tracos','Traços','Padrão Luparo por balde','tracos'],['materiais','Materiais','Consumos e embalagens da Luparo','materiais']]]];
-const HALL=HOMEG.flatMap(g=>g[1]);
+ ['fund','Fundação e estrutura','Fundação',[['concreto','Concreto','Volume e materiais'],['escavacao','Escavação e aterro','Terra e caçambas'],['malha','Malha e armadura','Tela e barras'],['lpre','Laje pré-moldada','Vigotas e lajotas'],['escada','Escada','Degraus e ferragem'],['estribos','Estribos','Quantidade e corte'],['corte','Corte de ferragem','Plano nas barras']]],
+ ['alv','Alvenaria e revestimento','Alvenaria',[['blocos','Alvenaria','Blocos e argamassa'],['reboco','Reboco','Chapisco e emboço'],['imper','Impermea­bilização','Manta e polimérica'],['azulejo','Azulejo de parede','Caixas e rejunte'],['piso','Pisos cerâmicos','Piso e nivelador'],['pintura','Pintura','Tinta e massa']]],
+ ['cob','Cobertura e forro','Cobertura',[['telhado','Telhado','Telhas e madeira'],['forro','Forro de drywall','Placas e perfis']]],
+ ['inst','Instalações','Instalações',[['eletrica','Elétrica','Fios por ponto'],['hidraulica','Hidráulica','Tubos e conexões']]],
+ ['fer','Ferramentas e cadastros','Ferramentas',[['betoneira','Betoneira','Betonadas pelo traço'],['calculadora','Calculadora','Contas rápidas'],['tracos','Traços','Padrão Luparo'],['materiais','Materiais','Consumos e embalagens']]]];
+const HALL=HOMEG.flatMap(([g,,,L])=>L.map(x=>[...x,g]));
+const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const HIC={concreto:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',escavacao:'<path d="M12 3v9M9 3h6M8.5 12h7l-1 5.5a2.5 2.5 0 0 1-5 0z"/><path d="M3 21h18"/>',malha:'<path d="M4 9h16M4 15h16M9 4v16M15 4v16"/>',lpre:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M3 14l9 5 9-5"/>',escada:'<path d="M4 20h4v-4h4v-4h4V8h4"/>',estribos:'<rect x="5" y="6" width="14" height="12" rx="1.5"/><path d="M5 10l4-4"/>',corte:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/>',
+ blocos:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19"/>',reboco:'<path d="M3 18l8-8 6 6H3z"/><path d="M14 13l3-3 4-4"/>',imper:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>',azulejo:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',piso:'<path d="M12 3l9 9-9 9-9-9z"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/>',pintura:'<rect x="4" y="3" width="13" height="6" rx="2"/><path d="M17 6h3v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+ telhado:'<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',forro:'<path d="M3 5h18M3 9h18M7 5v4M12 5v4M17 5v4"/><path d="M12 9v4"/><path d="M9.5 16a2.5 2.5 0 0 1 5 0z"/>',eletrica:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',hidraulica:'<path d="M4 9h9a4 4 0 0 1 4 4v1"/><path d="M4 6v7M8 9V6h4"/><path d="M17 18s-1.6 1.7-1.6 2.5a1.6 1.6 0 0 0 3.2 0c0-.8-1.6-2.5-1.6-2.5z"/>',
+ betoneira:'<path d="M5 8l10-4 4 9-10 4z"/><path d="M8 16l-2 5M16 14l2 7M3 21h18"/>',calculadora:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',tracos:'<path d="M5 8h14l-2 12H7z"/><path d="M8 8a4 4 0 0 1 8 0"/>',materiais:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>'};
 const usoGet=()=>{try{return JSON.parse(localStorage.getItem('luparo-uso')||'{}')||{}}catch(e){return {}}};
-function usoAdd(k){if(!HALL.some(x=>x[3]===k))return;const u=usoGet();u[k]=(u[k]||0)+1;try{localStorage.setItem('luparo-uso',JSON.stringify(u))}catch(e){}}
-function maisUsados(){const u=usoGet(),top=Object.keys(u).filter(k=>u[k]>0&&HALL.some(x=>x[3]===k)).sort((a,b)=>u[b]-u[a]).slice(0,4);['concreto','betoneira','blocos','reboco'].forEach(k=>{if(top.length<4&&!top.includes(k))top.push(k)});return top.map(k=>HALL.find(x=>x[3]===k))}
-const tileH=([a,n,d,go])=>`<a class="tile" href="#${go}"><span class="pic">${art(a)}</span><span><b>${n}</b><small>${d}</small></span><span class="go">${IC.chev}</span></a>`;
-const normz=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-function renderHome(){const q=normz(($('#homeQ')||{}).value||'').trim(),box=$('#homeT');if(!box)return;
- if(q){const L=HALL.filter(x=>normz(x[1]+' '+x[2]+' '+(KW[x[3]]||'')).includes(q));box.innerHTML=L.length?`<div class="tiles">${L.map(tileH).join('')}</div>`:'<p class="empty">Nada encontrado. Tente outra palavra, como "tijolo", "fio" ou "terra".</p>';return}
- box.innerHTML=`<h3 class="sec">Mais usados</h3><div class="tiles">${maisUsados().map(tileH).join('')}</div>`+HOMEG.map(([g,L])=>`<h3 class="sec">${g}</h3><div class="tiles">${L.map(tileH).join('')}</div>`).join('')}
+function usoAdd(k){if(!HALL.some(x=>x[0]===k))return;const u=usoGet();u[k]=(u[k]||0)+1;try{localStorage.setItem('luparo-uso',JSON.stringify(u))}catch(e){}
+ if(!['calculadora','tracos','materiais'].includes(k))try{localStorage.setItem('luparo-ultimo',JSON.stringify({k,t:Date.now()}))}catch(e){}}
+function maisUsados(){const u=usoGet(),top=Object.keys(u).filter(k=>u[k]>0&&HALL.some(x=>x[0]===k)).sort((a,b)=>u[b]-u[a]).slice(0,4);['concreto','betoneira','blocos','reboco'].forEach(k=>{if(top.length<4&&!top.includes(k))top.push(k)});return top.map(k=>HALL.find(x=>x[0]===k))}
+const tileH=([go,n,d,g])=>`<a class="tile2 g-${g}" href="#${go}"><span class="tic">${SV(HIC[go]||'')}</span><b>${n}</b><small>${d}</small></a>`;
+const normz=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/­/g,'');
 const KW={blocos:'tijolo bloco parede',escavacao:'terra vala cacamba buraco',eletrica:'fio cabo tomada luz interruptor',hidraulica:'cano tubo agua esgoto registro',malha:'ferro vergalhao tela',corte:'ferro vergalhao',estribos:'ferro vergalhao',imper:'manta vedacit infiltracao',forro:'gesso teto placa',azulejo:'ceramica porcelanato revestimento',piso:'ceramica porcelanato revestimento',reboco:'massa argamassa',betoneira:'cimento areia brita massada',tracos:'cimento areia brita',concreto:'cimento volume cubicagem',telhado:'telha cobertura',pintura:'tinta',lpre:'laje vigota lajota eps isopor',escada:'degrau',materiais:'embalagem consumo cadastro'};
-(function(){const box=$('#home');if(!box)return;box.innerHTML=`<label class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="homeQ" placeholder="Buscar: tijolo, fio, manta, escada…" aria-label="Buscar cálculo" autocomplete="off"></label><div id="homeT"></div>`;
- $('#homeQ').addEventListener('input',renderHome);renderHome()})();
+let HF='todos';
+const tempo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'agora':m<60?'há '+m+' min':m<1440?'há '+Math.round(m/60)+' h':'há '+Math.round(m/1440)+' dia'+(m>=2880?'s':'')};
+function renderHome(){const q=normz(($('#homeQ')||{}).value||'').trim(),box=$('#homeT');if(!box)return;
+ const h=new Date().getHours(),gr=$('#hGreet');if(gr)gr.textContent=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ let ul=null;try{ul=JSON.parse(localStorage.getItem('luparo-ultimo')||'null')}catch(e){}
+ const it=ul&&HALL.find(x=>x[0]===ul.k),L=it&&LAST[ul.k],cont=$('#hCont');
+ if(cont)cont.innerHTML=it&&!q?`<a class="hcont" href="#${it[0]}"><span class="tic g-${it[3]}">${SV(HIC[it[0]])}</span><span><small>Continuar de onde parou</small><b>${it[1].replace('­','')}${L&&L.big&&L.big!=='0'?' · '+esc(L.big)+' '+esc(L.unit):''}</b><small>${tempo(ul.t)}</small></span>${IC.chev}</a>`:'';
+ const ch=$('#hChips');if(ch){ch.hidden=!!q;ch.innerHTML=[['todos','Todos'],...HOMEG.map(g=>[g[0],g[2]])].map(([k,n])=>`<button data-hf="${k}" class="${HF===k?'on':''}" aria-pressed="${HF===k}">${n}</button>`).join('')}
+ if(q){const R=HALL.filter(x=>normz(x[1]+' '+x[2]+' '+(KW[x[0]]||'')).includes(q));box.innerHTML=R.length?`<div class="tiles2">${R.map(tileH).join('')}</div>`:'<p class="empty">Nada encontrado. Tente outra palavra, como "tijolo", "fio" ou "terra".</p>';return}
+ if(HF!=='todos'){const g=HOMEG.find(x=>x[0]===HF);box.innerHTML=`<h3 class="sec">${g[1]}</h3><div class="tiles2">${HALL.filter(x=>x[3]===HF).map(tileH).join('')}</div>`;return}
+ box.innerHTML=`<h3 class="sec">Mais usados</h3><div class="tiles2">${maisUsados().map(tileH).join('')}</div>`+HOMEG.map(([g,n])=>`<h3 class="sec">${n}</h3><div class="tiles2">${HALL.filter(x=>x[3]===g).map(tileH).join('')}</div>`).join('')}
+(function(){const box=$('#home');if(!box)return;box.innerHTML='<div id="hCont"></div><div class="hchips" id="hChips"></div><div id="homeT"></div>';
+ $('#homeQ').addEventListener('input',renderHome)})();
+
+/* ---------- resultado em gaveta ---------- */
+function openSheet(){const k=location.hash.slice(1),r=$('#r-'+k),sh=$('#sheet');if(!r||!sh)return;$('#shBody').innerHTML=r.innerHTML;sh.dataset.k=k;sh.hidden=false;document.body.classList.add('noscroll');requestAnimationFrame(()=>sh.classList.add('on'))}
+function closeSheet(){const sh=$('#sheet');if(!sh||sh.hidden)return;sh.classList.remove('on');document.body.classList.remove('noscroll');setTimeout(()=>{sh.hidden=true},200)}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ---------- número do resultado "contando" ---------- */
+const PREVB={},RM=matchMedia('(prefers-reduced-motion: reduce)');
+function animBig(id,big){const el=$('#r-'+id+' .big');if(!el||!el.firstChild||el.firstChild.nodeType!==3)return;const t=strip(big),m=t.replace(/\./g,'').replace(',','.');
+ if(!/^-?\d+(\.\d+)?$/.test(m)){PREVB[id]=null;return}const v=+m,dec=(t.split(',')[1]||'').length,pv=PREVB[id];PREVB[id]=v;
+ if(pv==null||pv===v||RM.matches||!el.closest('.pane.on'))return;const node=el.firstChild,t0=performance.now();
+ (function st(now){const p=Math.min(1,(now-t0)/380),e=1-Math.pow(1-p,3);if(node.parentNode!==el)return;node.nodeValue=p<1?(pv+(v-pv)*e).toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec}):t;if(p<1)requestAnimationFrame(st)})(t0)}
 
 /* ---------- eventos das abas novas ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.pft){const [k,t]=d.pft.split(':');S.v['t_'+k]=t;EDIT[k]=null;renderTS(k);renderPF(k);save()}
+ else if(d.hf){HF=d.hf;renderHome()}
+ else if(d.shx)closeSheet();
+ else if(b.id==='shFull'){closeSheet();const r=$('.pane.on .res');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(b.id==='shShare'){const k=$('#sheet').dataset.k,o=document.querySelector(`[data-share="${k}"]`);closeSheet();if(o)o.click()}
  else if(b.id==='escImp')escImport();
  else if(d.me)matLoad(d.me);
  else if(d.mr){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar';setTimeout(()=>{b.dataset.arm='';b.textContent='Voltar ao padrão'},3000);return}
@@ -294,5 +324,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.send==='malha'){const R=[];S.rows.malb.forEach((r,i)=>{const e=malbCalc(r),nm=r.desc||('Peça '+(i+1));if(e.nA)R.push({desc:'Malha '+nm+' (lado A)',phi:r.phi,comp:e.LA.toFixed(0),q:String(e.nA*e.Q)});if(e.nB)R.push({desc:'Malha '+nm+' (lado B)',phi:r.phi,comp:e.LB.toFixed(0),q:String(e.nB*e.Q)})});corteAdd('malha',R)}
 });
 const CALCT=['concreto','escavacao','malha','lpre','escada','estribos','corte','blocos','reboco','imper','azulejo','piso','pintura','telhado','forro','eletrica','hidraulica','betoneira','tracos','calculadora','materiais'];
-addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(CALCT.includes(k))usoAdd(k);if(k==='inicio'||!k){const q=$('#homeQ');if(q)q.value='';renderHome()}renderTS('esc');renderTS('hid')});
-renderTS('esc');renderTS('hid');renderMat();
+addEventListener('hashchange',()=>{closeSheet();const k=location.hash.slice(1);if(CALCT.includes(k))usoAdd(k);if(k==='inicio'||!k){const q=$('#homeQ');if(q)q.value='';HF='todos';renderHome()}renderTS('esc');renderTS('hid')});
+renderTS('esc');renderTS('hid');renderMat();setTimeout(renderHome,0);

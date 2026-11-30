@@ -20,8 +20,9 @@ TIT={'estribos':('Estribos','Quantidade, corte e peso da armadura'),'corte':('Co
 EXTRA={'estribos':'<button class="pri full" data-send="estribos">Mandar para o corte</button>','blocos':'<button class="pri full" data-send="blocos">Argamassa na betoneira</button>','betoneira':'<button class="full" data-go="tracos">Ver traços</button>'}
 AM={'estribos':'estribos','corte':'corte','blocos':'blocos','betoneira':'betoneira','pintura':'pintura','piso':'cer','telhado':'telhado'}
 panes=[]
-panes.append(f'''<section class="pane" id="p-inicio"><header class="hero"><div class="in"><div><img src="data:image/png;base64,{logo}" alt="Luparo Engenharia e Construção"><h1>Calculadora de <em>Obra</em></h1><p>Do traço ao telhado: a conta certa da obra, na palma da mão.</p><button class="inst" id="instBtn" hidden>Instalar no computador</button></div><div id="bld"></div></div>{CURVE}</header>
-<div class="wrap"><h3 class="sec">O que você vai calcular?</h3><div id="home"></div></div></section>''')
+panes.append(f'''<section class="pane" id="p-inicio"><header class="hh2"><div class="in"><div class="hrow"><img src="data:image/png;base64,{logo}" alt="Luparo Engenharia e Construção" class="hlogo"><div><small id="hGreet">Olá</small><h1>O que vamos calcular?</h1></div></div>
+<label class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="homeQ" placeholder="Buscar: tijolo, fio, manta, escada…" aria-label="Buscar cálculo" autocomplete="off"></label><button class="inst" id="instBtn" hidden>Instalar no computador</button></div></header>
+<div class="wrap"><div id="home"></div></div></section>''')
 panes.append(f'''<section class="pane" id="p-concreto">{head('Concreto','Calcule o volume e os materiais necessários')}<div class="body">
 <nav class="seg" id="seg" aria-label="Tipo de peça"></nav><div class="unit"></div>
 <div class="grid"><div>
@@ -63,7 +64,8 @@ __FALLBACK__
 </head><body>
 {''.join(panes).replace('__CURVE__',CURVE)}
 <div class="sumbar" id="sumbar" hidden><span id="sbT"></span><button id="sbGo">Ver resultado</button></div>
-<nav class="nav" aria-label="Navegação"><a href="#inicio"><span data-ic="home"></span>Início</a><a href="#calculadora"><span data-ic="calc"></span>Calculadora</a><a href="#historico"><span data-ic="hist"></span>Histórico</a><a href="#tracos"><span data-ic="traco"></span>Traços</a></nav>
+<nav class="nav" aria-label="Navegação"><a href="#inicio"><span data-ic="home"></span>Início</a><a href="#historico"><span data-ic="hist"></span>Histórico</a><a href="#calculadora" class="fab" aria-label="Calculadora"><span data-ic="calc"></span><i>Calcular</i></a><a href="#tracos"><span data-ic="traco"></span>Traços</a><a href="#materiais"><span data-ic="list"></span>Materiais</a></nav>
+<div class="sheet" id="sheet" hidden><div class="shbg" data-shx="1"></div><div class="shp" role="dialog" aria-modal="true" aria-label="Resultado"><div class="shh"><span></span></div><div id="shBody" class="rb"></div><div class="acts"><button class="nv" id="shShare"><span data-ic="share"></span>Compartilhar</button><button id="shFull">Ver tela completa</button><button class="full" data-shx="1">Fechar</button></div></div></div>
 <script>
 {js.replace("const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];","const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];")}
 </script>
