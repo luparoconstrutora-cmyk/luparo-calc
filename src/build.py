@@ -1,12 +1,14 @@
 # Monta o app a partir dos arquivos de src/.
 # Uso: python3 src/build.py  ->  gera index.html (site na Vercel) e src/out/claude.html (versão do Claude)
-import json,base64,os,hashlib
+import json,base64,os,hashlib,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from novos_panes import NOVOS,MATERIAIS
 D=os.path.dirname(os.path.abspath(__file__))
 def rd(f):return open(os.path.join(D,f),encoding='utf-8').read()
 P=json.loads(rd('panes.json'))
 A=rd('base.js');F=rd('motor.js');I=rd('forms.js');init=rd('init.js')
 iso=rd('iso.js');a1=rd('app1.js');a2=rd('app2.js');Dm=rd('mods.js')
-js=A+iso+a1+Dm+rd('pf.js')+F+a2+rd('calc.js')+I+init
+js=A+iso+a1+Dm+rd('pf.js')+rd('novos.js')+F+a2+rd('calc.js')+I+init
 logo=base64.b64encode(open(os.path.join(D,'logo.png'),'rb').read()).decode()
 def res(k,extra=''):
     return f'''<aside class="res" id="res-{k}"><div class="rh"><span data-ic="ok"></span>Resultado</div><div class="rb"><div id="r-{k}"></div>
@@ -44,6 +46,10 @@ panes.append(f'''<section class="pane" id="p-reboco">{head('Reboco','Chapisco, e
  <div class="card"><h3 class="hh">Paredes lançadas<button class="sm" data-clear="reb">Limpar</button></h3><div id="pl-reb"></div></div>
 </div>{res('reboco','<button class="pri full" data-send="reboco">Calcular betonadas</button>')}</div></div></section>''')
 panes.append(f'''<section class="pane" id="p-calculadora"><div class="body cxbody"><div class="cxwrap"><div class="cxtop"><div class="cxsel"><button id="cxSelBtn" aria-haspopup="true" aria-expanded="false" aria-controls="cxPanel"><span><b id="cxSelTxt">Calculadora comum</b><small id="cxSelSub"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="cxpanel" id="cxPanel" hidden><div class="cxopts" id="cxModes"></div><div class="cxunit"><p class="cxoh">Unidade da seção e espessura</p><div class="unit"></div></div></div></div><div class="cxd"><svg class="cxwm" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 56L52 18l44 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 36V14h10v30" fill="#fff"/><rect x="38" y="52" width="9" height="9" rx="2" fill="#fff"/><rect x="50" y="52" width="9" height="9" rx="2" fill="#fff"/><rect x="38" y="64" width="9" height="9" rx="2" fill="#fff"/><rect x="50" y="64" width="9" height="9" rx="2" fill="#fff"/></svg><div class="cxchips" id="cxChips" hidden></div><div class="cxe" id="cxE"></div><div class="cxv" id="cxV" aria-live="polite">0</div><button class="cxc" id="cxCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button><button class="cxc cxl" id="cxClr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Limpar tudo</span></button><div class="cxfoot" id="cxFoot" hidden></div></div><div class="keys" id="keys"></div></div><div class="cxrec"><h3 class="sec">Contas recentes</h3><div class="cxh" id="cxH"></div></div></div></div></section>''')
+for k,t,p,left,extra in NOVOS:
+    panes.append(f'''<section class="pane" id="p-{k}">{head(t,p)}<div class="body"><div class="grid"><div>{left}</div>{res(k,extra)}</div></div></section>''')
+k,t,p,left=MATERIAIS
+panes.append(f'''<section class="pane" id="p-{k}">{head(t,p)}<div class="body">{left}</div></section>''')
 panes.append(f'''<section class="pane" id="p-historico">{head('Histórico','Cálculos salvos da equipe')}<div class="body"><p class="status" id="histSt"></p><div class="tr-list" id="histList"></div></div></section>''')
 html=f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">

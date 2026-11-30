@@ -1,6 +1,6 @@
 /* ---------- banco Supabase (versão online, funciona sem internet) ---------- */
 const SBURL='https://rjhbsyemsrrrdajepxaq.supabase.co',SBKEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqaGJzeWVtc3JycmRhamVweGFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MjU5MTIsImV4cCI6MjExMTMwMTkxMn0.MqnXi8RAOjiDTFsFQdyl1iWXjAn9mlwyR4t0DJrjF5A';
-const SB=(()=>{const H={apikey:SBKEY,Authorization:'Bearer '+SBKEY,'Content-Type':'application/json'},TB={tracos:'calc_tracos',produtos:'calc_produtos',historico:'calc_historico'},subs={};
+const SB=(()=>{const H={apikey:SBKEY,Authorization:'Bearer '+SBKEY,'Content-Type':'application/json'},TB={tracos:'calc_tracos',produtos:'calc_produtos',historico:'calc_historico',materiais:'calc_materiais'},subs={};
  const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
  const ck=col=>'luparo-cache-'+col,fila=()=>LS.get('luparo-fila',[]),setFila=f=>{LS.set('luparo-fila',f);bar()};
  let netOk=navigator.onLine!==false,bloq=false,enviando=false;

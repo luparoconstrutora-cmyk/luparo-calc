@@ -33,7 +33,7 @@ function sub(col,cb){let ok=false;const tm=setTimeout(()=>{if(!ok&&col==='tracos
  DB.collection(col).onSnapshot(snap=>{if(!snap.metadata.fromCache){ok=true;clearTimeout(tm)}cb(snap.docs.map(d=>({...d.data(),id:d.id})),snap.metadata.fromCache)},err=>{ok=true;clearTimeout(tm);if(col==='tracos')status('Banco indisponível agora ('+(err&&err.code||'erro')+'). Usando traços de referência.',1)})}
 (async()=>{
  try{DB=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){DB=null}
- if(!DB){status('Banco de traços indisponível nesta visualização: usando os traços de referência (só leitura).',1);renderTr();renderPr();return}
+ if(!DB){status('Banco de traços indisponível nesta visualização: usando os traços de referência (só leitura).',1);renderTr();renderPr();renderMat();return}subMat();
  sub('tracos',(arr,cache)=>{if(arr.length){TR=arr.sort((a,b)=>String(a.tipo).localeCompare(String(b.tipo))||String(a.nome).localeCompare(String(b.nome)));trRef=false;status(arr.length+' traço(s) no banco da Luparo · atualiza ao vivo')}else if(!cache){TR=REF_TR.slice();trRef=true;status('Banco vazio: mostrando traços de referência.')}renderTr();if(!tfId)tfLoad(null)});
  DB.collection('historico').orderBy('criado','desc').limit(200).onSnapshot(snap=>{HIST=snap.docs.map(d=>({...d.data(),id:d.id}));histDb=true;renderHist()},()=>{histDb=false;renderHist()});
  sub('produtos',(arr,cache)=>{if(arr.length){PR=arr.sort((a,b)=>num(a.o)-num(b.o)||String(a.nome).localeCompare(String(b.nome)));prRef=false}else if(!cache){PR=REF_PR.slice();prRef=true}renderPr()});

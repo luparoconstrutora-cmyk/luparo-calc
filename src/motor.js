@@ -1,5 +1,5 @@
 /* ---------- motor ---------- */
-function calc(){rowVals();cConcreto();cEstribos();cCorte();cBlocos();cBet();cPintura();cPiso();cTelhado();cReboco()}
+function calc(){rowVals();cConcreto();cEstribos();cCorte();cBlocos();cBet();cPintura();cPiso();cTelhado();cReboco();cEscav();cMalha();cLpre();cEscada();cImp();cAzu();cForro();cEle();cHid()}
 function initScalars(){$$('[data-s]').forEach(el=>{const k=el.dataset.s;if(S.v[k]!==undefined){if(el.type==='checkbox')el.checked=!!S.v[k];else el.value=S.v[k]}else S.v[k]=el.type==='checkbox'?el.checked:el.value})}
 function setS(k,v){S.v[k]=v;const el=$(`[data-s="${k}"]`);if(el)el.value=v}
 function onField(e){const t=e.target;

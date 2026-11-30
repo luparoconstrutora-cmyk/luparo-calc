@@ -30,10 +30,10 @@ function pfOk(key){const P=PF[key],t=P.type(),d=draft(key),v=P.val({...d,t}),msg
  if(EDIT[key]!=null){i=EDIT[key];S.rows[key][i]=item;EDIT[key]=null}else{S.rows[key].push(item);i=S.rows[key].length-1}
  const was=EDIT[key]===null&&item!==undefined;S.v.dr[key+':'+t]={...d,desc:nextName(d.desc)};FLASH[key]=i;
  renderPF(key);save();calc();renderList(key);const m=$('#pft-'+key);m.className='toast';m.textContent=`✓ ${nm} ${fem?'lançada':'lançado'}. Total: ${P.tot(S.rows[key])}`;}
-function pfEdit(key,i){const r=S.rows[key][i];if(!r)return;if(key==='conc'){S.v.concTipo=r.t;renderSeg();renderArt()}const P=PF[key];S.v.dr[key+':'+P.type()]={...r};EDIT[key]=i;renderPF(key);renderList(key);$('#pf-'+key).scrollIntoView({behavior:'smooth',block:'start'})}
+function pfEdit(key,i){const r=S.rows[key][i];if(!r)return;if(key==='conc'){S.v.concTipo=r.t;renderSeg();renderArt()}const P=PF[key];if(P.setT&&r.t)P.setT(r.t);S.v.dr[key+':'+P.type()]={...r};EDIT[key]=i;renderPF(key);renderList(key);$('#pf-'+key).scrollIntoView({behavior:'smooth',block:'start'})}
 function pfCancel(key){const P=PF[key],t=P.type();EDIT[key]=null;S.v.dr[key+':'+t]={desc:'',...P.def(t)};renderPF(key);save()}
 function renderList(key){const P=PF[key],L=S.rows[key];const fl=FLASH[key];FLASH[key]=null;
- $('#pl-'+key).innerHTML=L.length?'<div class="lst">'+L.map((r,i)=>{const t=key==='conc'?r.t:P.type(),F=P.F(t).filter(x=>x[0]!=='q'&&!x[4]&&!x[3]);const dims=P.dims?P.dims(r):F.filter(([k])=>num(r[k])>0).map(([k,l,u])=>`${esc(dv(t,k,r[k]))} ${u}`).join(' × ')+(num(r.q)>1?` · ${f(num(r.q),0)}×`:'');
+ $('#pl-'+key).innerHTML=L.length?'<div class="lst">'+L.map((r,i)=>{const t=key==='conc'?r.t:(r.t||P.type()),F=P.F(t).filter(x=>x[0]!=='q'&&!x[4]&&!x[3]);const dims=P.dims?P.dims(r):F.filter(([k])=>num(r[k])>0).map(([k,l,u])=>`${esc(dv(t,k,r[k]))} ${u}`).join(' × ')+(num(r.q)>1?` · ${f(num(r.q),0)}×`:'');
   return `<div class="li${i===fl?' new':''}${EDIT[key]===i?' on':''}"><div><b>${P.name(t)}${r.desc?' '+esc(r.desc):' '+(i+1)}</b><small>${dims}</small></div><b class="v">${P.short?esc(P.short(r)):P.fmt(P.val(r))}</b><button class="x" data-ed="${key}" data-i="${i}" aria-label="Editar">✎</button><button class="x" data-rm="${key}" data-i="${i}" aria-label="Excluir">×</button></div>`}).join('')+`</div><div class="tot"><span>Total (${L.length} ${L.length>1?'itens':'item'})</span><span>${P.tot(L)}</span></div>`:'<p class="empty">Nada lançado ainda. Preencha acima e toque em adicionar.</p>'}
 function onDraft(e){const t=e.target;if(!t.dataset||!t.dataset.dr)return;PFCONF[t.dataset.dr]=false;{const K=t.dataset.dr;draft(K)[t.dataset.f]=K==='conc'?sv(PF.conc.type(),t.dataset.f,t.value):t.value}save();pfPrev(t.dataset.dr)}
 document.addEventListener('input',onDraft);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')onDraft(e)});
@@ -41,6 +41,6 @@ document.addEventListener('input',onDraft);document.addEventListener('change',e=
 /* ---------- barra de resultado ---------- */
 let RESVIS=false;
 function updBar(){const k=(location.hash.slice(1)||'inicio'),L=LAST[k],bar=$('#sumbar');
- if(!L||['inicio','historico','tracos','calculadora'].includes(k)||RESVIS){bar.hidden=true;document.body.classList.remove('hasbar');return}
+ if(!L||['inicio','historico','tracos','calculadora','materiais'].includes(k)||RESVIS){bar.hidden=true;document.body.classList.remove('hasbar');return}
  bar.hidden=false;document.body.classList.add('hasbar');$('#sbT').innerHTML=`<small>${esc(L.cap)}</small><b>${esc(L.big)} <i>${esc(L.unit)}</i></b>${L.bar?`<small>${esc(L.bar)}</small>`:''}`}
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.target.closest('.pane.on'))RESVIS=en.isIntersecting});updBar()},{threshold:.15});

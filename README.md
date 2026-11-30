@@ -1,7 +1,7 @@
 # Calculadora de Obra Luparo (versão online)
 
 App estático (um `index.html`) que roda em qualquer hospedagem. Os dados compartilhados
-(traços, produtos de pintura e histórico) ficam no projeto Supabase **luparo-calc**,
+(traços, produtos de pintura, materiais e histórico) ficam no projeto Supabase **luparo-calc**,
 separado do Luparo Gestão.
 
 ## Publicar na Vercel
@@ -44,6 +44,8 @@ dentro do Claude, não vai para o repositório).
 | `src/app1.js` | saída de resultados, Concreto (peças, unidades, avisos de medida) |
 | `src/mods.js` | Estribos, Corte, Alvenaria, Traços, Betoneira, Pintura, Piso, Telhado |
 | `src/pf.js` | formulário "lançar e confirmar" e barra de total |
+| `src/novos.js` | Escavação, Malha, Laje pré-moldada, Escada, Impermeabilização, Azulejo, Forro, Elétrica, Hidráulica, cadastro de Materiais e a tela inicial |
+| `src/novos_panes.py` | campos das telas novas |
 | `src/calc.js` | Calculadora (comum e por peça) |
 | `src/app2.js` | capa, navegação, histórico, botões |
 | `src/forms.js` | cadastro de traços e produtos, ligação com o banco |

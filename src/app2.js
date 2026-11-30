@@ -1,10 +1,10 @@
 /* ---------- capa ---------- */
 const HOME=[['laje','Concreto','Laje, viga, pilar, sapata, baldrame e mais','concreto'],['calc','Calculadora','Contas rápidas do dia a dia','calculadora'],['reboco','Reboco','Chapisco, emboço e reboco','reboco'],['estribos','Estribos','Quantidade e dimensões','estribos'],['corte','Corte de ferragem','Plano nas barras de 12 m','corte'],['blocos','Alvenaria','Paredes, blocos e argamassa','blocos'],['betoneira','Betoneira','Betonadas pelo traço','betoneira'],['tracos','Traços','Padrão Luparo por balde','tracos'],['pintura','Pintura','Tinta, massa, seladora, grafiato','pintura'],['cer','Pisos cerâmicos','Piso, argamassa, nivelador','piso'],['telhado','Telhado','Telhas, madeiramento, parafusos','telhado']];
 $('#bld').innerHTML=art('predio');
-$('#home').innerHTML=`<div class="tiles">${HOME.map(([a,n,d,go])=>`<a class="tile" href="#${go}"><span class="pic">${art(a)}</span><span><b>${n}</b><small>${d}</small></span><span class="go">${IC.chev}</span></a>`).join('')}</div>`;
+
 
 /* ---------- navegação ---------- */
-const TABS=['inicio','calculadora','reboco','concreto','estribos','corte','blocos','betoneira','tracos','pintura','piso','telhado','historico'];
+const TABS=['inicio','calculadora','reboco','concreto','estribos','corte','blocos','betoneira','tracos','pintura','piso','telhado','historico','escavacao','malha','lpre','escada','imper','azulejo','forro','eletrica','hidraulica','materiais'];
 let navN=0;
 function show(){const h=location.hash.slice(1),k=TABS.includes(h)?h:'inicio';$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
  $$('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});window.scrollTo(0,0);navN++;RESVIS=false;updBar()}
@@ -13,7 +13,7 @@ addEventListener('hashchange',show);
 
 /* ---------- histórico ---------- */
 let HIST=[],histDb=false;
-const MODN={reboco:'Reboco',concreto:'Cubicagem',estribos:'Estribos',corte:'Corte de ferragem',blocos:'Alvenaria',betoneira:'Betoneira',pintura:'Pintura',piso:'Pisos cerâmicos',telhado:'Telhado'};
+const MODN={reboco:'Reboco',concreto:'Cubicagem',estribos:'Estribos',corte:'Corte de ferragem',blocos:'Alvenaria',betoneira:'Betoneira',pintura:'Pintura',piso:'Pisos cerâmicos',telhado:'Telhado',escavacao:'Escavação e aterro',malha:'Malha e armadura',lpre:'Laje pré-moldada',escada:'Escada',imper:'Impermeabilização',azulejo:'Azulejo de parede',forro:'Forro de drywall',eletrica:'Elétrica',hidraulica:'Hidráulica'};
 function localHist(){try{return JSON.parse(localStorage.getItem('luparo-hist')||'[]')}catch(e){return []}}
 function renderHist(){const L=histDb?HIST:localHist();
  $('#histSt').textContent=histDb?'Cálculos salvos no banco da Luparo, visíveis para a equipe.':'Banco indisponível: cálculos salvos só neste aparelho.';

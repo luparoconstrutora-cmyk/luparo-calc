@@ -305,3 +305,13 @@ button.add{color:light-dark(var(--navy2),#cfe0ff)}
 .cxfoot span{font-size:14px;color:#c9d6ec;line-height:1.25}.cxfoot b{color:#fff;font-size:17px}.cxfoot small{display:block;color:#9fb0cc;font-size:12px}
 .cxfoot button{min-height:38px;padding:4px 14px;border-radius:12px;border:0;background:#f58a1f;color:#fff;font:600 15px Barlow,sans-serif;white-space:nowrap}
 #p-calculadora.obra .cxd{padding-top:58px}
+
+/* ---------- abas novas ---------- */
+.tsel{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tsel button{border-radius:22px;min-height:42px;padding:6px 14px;background:var(--card)}
+.tsel button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.hsearch{display:flex;align-items:center;gap:10px;flex-direction:row;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin:6px 0 4px;box-shadow:0 6px 18px -14px #0e2147;color:var(--mut)}
+.hsearch svg{width:22px;height:22px;flex:none}
+.hsearch input{border:0;background:transparent;padding:10px 0;font-size:17px}
+.hsearch input:focus{outline:none}.hsearch:focus-within{outline:2px solid var(--or);outline-offset:1px}
+.body>.sec{margin-top:8px}
