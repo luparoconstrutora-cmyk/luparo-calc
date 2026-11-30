@@ -10,6 +10,7 @@ A=rd('base.js');F=rd('motor.js');I=rd('forms.js');init=rd('init.js')
 iso=rd('iso.js');a1=rd('app1.js');a2=rd('app2.js');Dm=rd('mods.js')
 js=A+iso+a1+Dm+rd('pf.js')+rd('novos.js')+F+a2+rd('calc.js')+I+init
 logo=base64.b64encode(open(os.path.join(D,'logo.png'),'rb').read()).decode()
+logosvg=rd('logo.svg').replace('<svg ','<svg class="hlogo" role="img" aria-label="Luparo Engenharia e Construção" ',1)
 def res(k,extra=''):
     return f'''<aside class="res" id="res-{k}"><div class="rh"><span data-ic="ok"></span>Resultado</div><div class="rb"><div id="r-{k}"></div>
 <div class="acts">{extra}<button class="ol" data-save="{k}"><span data-ic="save"></span>Salvar cálculo</button><button class="nv" data-share="{k}"><span data-ic="share"></span>Compartilhar</button></div><div class="savebox" id="sv-{k}"></div><div id="cb-{k}"></div></div></aside>'''
@@ -20,7 +21,7 @@ TIT={'estribos':('Estribos','Quantidade, corte e peso da armadura'),'corte':('Co
 EXTRA={'estribos':'<button class="pri full" data-send="estribos">Mandar para o corte</button>','blocos':'<button class="pri full" data-send="blocos">Argamassa na betoneira</button>','betoneira':'<button class="full" data-go="tracos">Ver traços</button>'}
 AM={'estribos':'estribos','corte':'corte','blocos':'blocos','betoneira':'betoneira','pintura':'pintura','piso':'cer','telhado':'telhado'}
 panes=[]
-panes.append(f'''<section class="pane" id="p-inicio"><header class="hh2"><div class="in"><div class="hrow"><img src="data:image/png;base64,{logo}" alt="Luparo Engenharia e Construção" class="hlogo"><div><small id="hGreet">Olá</small><h1>O que vamos calcular?</h1></div></div>
+panes.append(f'''<section class="pane" id="p-inicio"><header class="hh2"><div class="in"><div class="hrow">{logosvg}<div><small id="hGreet">Olá</small><h1>O que vamos calcular?</h1></div></div>
 <label class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="homeQ" placeholder="Buscar: tijolo, fio, manta, escada…" aria-label="Buscar cálculo" autocomplete="off"></label><button class="inst" id="instBtn" hidden>Instalar no computador</button></div></header>
 <div class="wrap"><div id="home"></div></div></section>''')
 panes.append(f'''<section class="pane" id="p-concreto">{head('Concreto','Calcule o volume e os materiais necessários')}<div class="body">
