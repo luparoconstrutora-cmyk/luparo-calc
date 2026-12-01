@@ -501,6 +501,11 @@ html{background:var(--navy)}
 .sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--navy);z-index:35;pointer-events:none}
 body{min-height:100dvh}
 
+.rsel{display:flex;flex-direction:row;align-items:center;gap:8px;margin:8px 0 2px;color:#c9d6ec;font-size:15px}
+.rsel select{flex:1;min-height:42px;background:rgba(255,255,255,.12);color:#fff;border:0;font-weight:600}
+.rsel select option{color:#11203b;background:#fff}
+.vzres .rsel,.shp .rsel{color:var(--mut)}.vzres .rsel select,.shp .rsel select{background:var(--card);color:var(--ink)}
+
 </style>
 <script>addEventListener('error',function(e){setTimeout(function(){if(document.querySelector('.tile')||document.getElementById('falha'))return;var d=document.createElement('div');d.id='falha';d.style.cssText='position:fixed;inset:0;z-index:99;background:#0e2147;color:#fff;font:16px/1.5 sans-serif;padding:60px 24px;text-align:center';d.innerHTML='<h2 style="margin:0 0 10px;font-size:26px">O app não abriu</h2><p>Toque em Recarregar. Se continuar, use Limpar dados deste aparelho: apaga só as medidas digitadas neste celular. O Histórico e os traços no banco não são afetados.</p><p><button id="fR" style="font:600 17px sans-serif;padding:12px 18px;border-radius:12px;border:0;background:#f58a1f;color:#fff;margin:6px">Recarregar</button><button id="fL" style="font:600 17px sans-serif;padding:12px 18px;border-radius:12px;border:1px solid #fff;background:none;color:#fff;margin:6px">Limpar dados deste aparelho</button></p><p style="opacity:.55;font-size:12px"></p>';d.lastChild.textContent=String(e.message||'');document.body.appendChild(d);document.getElementById('fR').onclick=function(){location.reload()};document.getElementById('fL').onclick=function(){try{localStorage.removeItem('luparo-calc-v1')}catch(x){}location.reload()}},400)});
 </script>
@@ -533,7 +538,13 @@ body{min-height:100dvh}
    <label>Perda (%)<input data-s="bP" value="5" inputmode="decimal"></label>
    <label>Cintas/vergas (m)<input data-s="bCinta" value="" placeholder="0" inputmode="decimal"></label>
    <label>Preenchimento da junta (%)<input data-s="bFat" value="70" inputmode="decimal"></label>
-  </div><p class="hint">Escolher o tipo preenche as medidas. Preenchimento: 100% em bloco de vedação; 60–70% em bloco estrutural, que leva argamassa só nas paredes do bloco.</p></div>
+  </div><h3 style="font-size:18px;margin:14px 0 6px">Bloco estrutural: divisão do pedido (%)</h3><div class="fields">
+   <label>Inteiro<input data-s="bPi" value="77,1" inputmode="decimal"></label>
+   <label>Meio-bloco<input data-s="bPm" value="6,73" inputmode="decimal"></label>
+   <label>Bloco 34<input data-s="bPa" value="3,37" inputmode="decimal"></label>
+   <label>Bloco T 54<input data-s="bPt" value="2,69" inputmode="decimal"></label>
+   <label>Canaleta<input data-s="bPc" value="10,1" inputmode="decimal"></label>
+  </div><p class="hint">Proporção tirada do pedido: 2.290 inteiros, 200 meios, 100 blocos 34, 80 blocos T 54 e 300 canaletas. Na família 29, bloco 34 + T viram bloco 44. Se informar cintas/vergas, a canaleta sai pelos metros.</p><p class="hint">Escolher o tipo preenche as medidas. Preenchimento: 100% em bloco de vedação; 60–70% em bloco estrutural, que leva argamassa só nas paredes do bloco.</p></div>
  </div><aside class="res" id="res-blocos"><div class="rh"><span data-ic="ok"></span>Resultado</div><div class="rb"><div id="r-blocos"></div>
 <div class="acts"><button class="pri full" data-send="blocos">Argamassa na betoneira</button><button class="ol" data-save="blocos"><span data-ic="save"></span>Salvar cálculo</button><button class="nv" data-share="blocos"><span data-ic="share"></span>Compartilhar</button></div><div class="savebox" id="sv-blocos"></div><div id="cb-blocos"></div></div></aside></div></div></section><section class="pane" id="p-betoneira"><header class="mh"><div class="in"><button class="ib" data-back aria-label="Voltar"><span data-ic="back"></span></button><div><h2>Betoneira</h2><p>Betonadas pelo traço, em baldes de 18 L</p></div><button class="ib" data-go="inicio" aria-label="Início"><span data-ic="home"></span></button></div><svg class="curve" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q200 -6 400 22V46H0Z" fill="var(--bg)"/><path d="M0 30Q120 8 230 10" stroke="#f58a1f" stroke-width="4" fill="none"/></svg></header><div class="body"><div class="grid"><div>
   <div class="card"><div class="fields">
@@ -857,7 +868,7 @@ const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&
 function out(id,o){
  const cl=l=>{l=strip(l).replace(/\s*\([^)]*\)\s*/g,' ').split(' · ')[0].trim();return l.length>26?l.slice(0,25)+'…':l};
  const pills=o.top||(o.items||[]).filter(x=>x[2]).slice(0,4).map(([l,v])=>[cl(l),v]),wn=o.note&&/class="warn"/.test(o.note);
- $('#r-'+id).innerHTML=`<div class="rtop"><div class="cap">${o.cap}</div><div class="big">${o.big}<small>${o.unit||''}</small></div>${o.chip||''}${pills.length?`<div class="pills">${pills.map(([l,v])=>`<span class="pill">${esc(l)} <b>${v}</b></span>`).join('')}</div>`:''}${wn?`<p class="note">${o.note}</p>`:''}</div>${(o.items||[]).length||o.html||(o.note&&!wn)?`<details class="rdet" data-rd="${id}"${RDO[id]?' open':''}><summary>Ver detalhes</summary><div>${(o.items||[]).map(([l,v,s])=>`<div class="it${s?' s':''}"><span>${l}</span><b>${v}</b></div>`).join('')}${o.html||''}${o.note&&!wn?`<p class="note">${o.note}</p>`:''}</div></details>`:''}`;
+ $('#r-'+id).innerHTML=`<div class="rtop"><div class="cap">${o.cap}</div><div class="big">${o.big}<small>${o.unit||''}</small></div>${o.chip||''}${pills.length?`<div class="pills">${pills.map(([l,v])=>`<span class="pill">${esc(l)} <b>${v}</b></span>`).join('')}</div>`:''}${o.ctl||''}${wn?`<p class="note">${o.note}</p>`:''}</div>${(o.items||[]).length||o.html||(o.note&&!wn)?`<details class="rdet" data-rd="${id}"${RDO[id]?' open':''}><summary>Ver detalhes</summary><div>${(o.items||[]).map(([l,v,s])=>`<div class="it${s?' s':''}"><span>${l}</span><b>${v}</b></div>`).join('')}${o.html||''}${o.note&&!wn?`<p class="note">${o.note}</p>`:''}</div></details>`:''}`;
  TXT[id]=['LUPARO · '+strip(o.title),strip(o.cap)+': '+strip(o.big)+' '+strip(o.unit||''),...(o.items||[]).map(([l,v])=>strip(l)+': '+strip(v)),...(o.txt||[])].join('\n');
  if(typeof animBig==='function')animBig(id,o.big);
  LAST[id]={big:strip(o.big),unit:strip(o.unit||''),title:strip(o.title),cap:strip(o.cap),bar:o.bar||''};if(typeof updBar==='function')updBar();
@@ -910,7 +921,9 @@ function cConcreto(){
  if(tr&&tp>0){const m=tp*1000/rendL(tr),q=x=>num(x)*m;const cim=ceil(q(tr.cim)),are=q(tr.are)*BALDE/1000,bri=q(tr.bri)*BALDE/1000;top=[['Cimento',cim+' sacos'],['Areia',f(are,2)+' m³'],['Brita',f(bri,2)+' m³']];
   html=`<h4>Materiais necessários</h4><div class="mats"><div>${MAT.cim}<span>Cimento</span><b>${cim} sacos</b><small>(50 kg)</small></div><div>${MAT.are}<span>Areia</span><b>${f(are,2)} m³</b><small>${f(q(tr.are),0)} baldes</small></div><div>${MAT.bri}<span>Brita</span><b>${f(bri,2)} m³</b><small>${f(q(tr.bri),0)} baldes</small></div></div><p class="extra">Traço: ${esc(tr.nome)} · água ≈ ${f(q(tr.agu),0)} L${num(tr.cal)?' · cal '+f(q(tr.cal),1)+' sacos':''}${(tr.ads||[]).filter(a=>a&&a.n&&num(a.q)).map(a=>' · '+esc(a.n)+' '+f(q(a.q),1)+' '+esc(a.u||'')).join('')}</p>`;
   txt=['Materiais ('+strip(tr.nome)+'): cimento '+cim+' sacos, areia '+f(are,2)+' m³, brita '+f(bri,2)+' m³, água '+f(q(tr.agu),0)+' L']}
- out('concreto',{top:top?[['Com perda',f(tp,2)+' m³'],...top]:null,title:'Cubicagem de concreto',cap:'Volume de todas as peças',big:f(t,2),unit:'m³ de concreto',chip:top?'':`<div class="chip">Com ${f(pe,1)}% de perda: <b>${f(tp,2)} m³</b></div>`,items,html,bar:'com perda '+f(tp,2)+' m³',txt:['Total com perda: '+f(tp,2)+' m³',...txt],note:t>0?'':'Lance as medidas das peças para calcular.'});
+ const CL=TR.filter(t=>t.tipo==='Concreto'||t.tipo==='Graute'||t.tipo==='Contrapiso'),cid=tr?tr.id:'';
+ const ctl=CL.length?`<label class="rsel">Traço<select data-s="concTraco">${CL.map(t=>`<option value="${esc(t.id)}"${t.id===cid?' selected':''}>${esc(t.nome)}</option>`).join('')}</select></label>`:'';
+ out('concreto',{ctl,top:top?[['Com perda',f(tp,2)+' m³'],...top]:null,title:'Cubicagem de concreto',cap:'Volume de todas as peças',big:f(t,2),unit:'m³ de concreto',chip:top?'':`<div class="chip">Com ${f(pe,1)}% de perda: <b>${f(tp,2)} m³</b></div>`,items,html,bar:'com perda '+f(tp,2)+' m³',txt:['Total com perda: '+f(tp,2)+' m³',...txt],note:t>0?'':'Lance as medidas das peças para calcular.'});
 }
 /* ---------- estribos ---------- */
 let EST=null;
@@ -962,19 +975,43 @@ function cCorte(){
 }
 
 /* ---------- blocos ---------- */
-const BT=[['est14','Estrutural 14×19×39',39,19,14,70],['est19','Estrutural 19×19×39',39,19,19,70],['est14m','Estrutural 14×19×29',29,19,14,70],['ved9','Concreto vedação 9×19×39',39,19,9,100],['ved11','Concreto vedação 11,5×19×39',39,19,11.5,100],['cer9','Cerâmico 9×19×19',19,19,9,100],['cer11','Cerâmico 11,5×14×24',24,14,11.5,100],['cer14','Cerâmico 14×19×29',29,19,14,100],['cus','Personalizado']];
+const BT=[['est14','Estrutural de concreto 14×19×39',39,19,14,70,'39'],['est19','Estrutural de concreto 19×19×39',39,19,19,70,'39'],['est14m','Estrutural de concreto 14×19×29',29,19,14,70,'29'],['ecer39','Estrutural cerâmico 14×19×39',39,19,14,70,'39'],['ecer29','Estrutural cerâmico 14×19×29',29,19,14,70,'29'],['ved9','Concreto vedação 9×19×39',39,19,9,100],['ved11','Concreto vedação 11,5×19×39',39,19,11.5,100],['cer9','Tijolo baiano 9×19×19',19,19,9,100],['bai29','Tijolo baiano 9×19×29',29,19,9,100],['cer11','Tijolo baiano 11,5×14×24',24,14,11.5,100],['cer14','Cerâmico vedação 14×19×29',29,19,14,100],['cus','Personalizado']];
+/* divisão do pedido padrão Luparo (bloco estrutural família 39): 2.290 inteiros, 200 meios (19), 100 blocos 34, 80 blocos T 54, 300 canaletas */
+const BPCT={bPi:77.1,bPm:6.73,bPa:3.37,bPt:2.69,bPc:10.1};
 $('#bTipo').innerHTML=BT.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 let ARG=0;
 function cBlocos(){
  const ap=sum('parede'),av=sum('vao'),al=Math.max(0,ap-av),L=N('bL'),H=N('bH'),E=N('bE'),j=N('bJ'),pe=N('bP');
  const pm2=L>0&&H>0?10000/((L+j)*(H+j)):0,tot=ceil(al*pm2*(1+pe/100));
- const can=L>0?ceil(N('bCinta')*100/(L+j)*(1+pe/100)):0;
+ const cin=N('bCinta'),can=L>0?ceil(cin*100/(L+j)*(1+pe/100)):0;
  const vm2=(1/((H+j)/100)+1/((L+j)/100))*(j/100)*(E/100)*(N('bFat')/100),arg=al*vm2*1.1;ARG=arg;
- out('blocos',{top:tot>0?[['Argamassa',f(arg,2)+' m³'],...(can>0?[['Canaletas',f(can,0)+' un']]:[]),['Área',f(al,1)+' m²']]:null,title:'Blocos',cap:'Blocos com '+f(pe,1)+'% de perda',big:f(tot,0),unit:'blocos',items:[['Área de parede',f(ap,2)+' m²'],['Vãos descontados',f(av,2)+' m²'],['Área líquida',f(al,2)+' m²'],['Blocos por m²',f(pm2,2)],['Canaletas (cintas e vergas)',f(can,0)+' un'],['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]],note:'Meio-blocos e blocos de amarração dependem da paginação: confira no projeto de alvenaria.'});
+ const bt=BT.find(x=>x[0]===V('bTipo')),fam=bt&&bt[6]&&Math.round(L)===bt[2]?bt[6]:null,nmT=bt&&bt[0]!=='cus'?bt[1]:'Personalizado';
+ const P=k=>{const v=V(k);return v!==undefined&&v!==null&&String(v).trim()!==''?Math.max(0,num(v)):BPCT[k]};
+ let big=tot,unit='blocos',items,top,html='',txt=[];
+ if(fam&&tot>0){
+  /* peças da família e porcentagem do pedido; com cinta/verga informada, a canaleta sai pelos metros */
+  const T=fam==='39'?[['Bloco inteiro '+f(E,0)+'×19×39',39,P('bPi')],['Meio-bloco '+f(E,0)+'×19×19',19,P('bPm')],['Bloco '+f(E,0)+'×19×34',34,P('bPa')],['Bloco T '+f(E,0)+'×19×54',54,P('bPt')],['Canaleta '+f(E,0)+'×19×39',39,cin>0?0:P('bPc')]]
+   :[['Bloco inteiro '+f(E,0)+'×19×29',29,P('bPi')],['Meio-bloco '+f(E,0)+'×19×14',14,P('bPm')],['Bloco '+f(E,0)+'×19×44 (amarração)',44,P('bPa')+P('bPt')],['Canaleta '+f(E,0)+'×19×29',29,cin>0?0:P('bPc')]];
+  const sp=T.reduce((a,x)=>a+x[2],0),eq=T.reduce((a,x)=>a+x[2]*x[1]/L,0),Np=eq>0?tot*sp/eq:0;
+  const Q=T.map(x=>[x[0],sp>0?ceil(Np*x[2]/sp):0,x[2]/(sp||1)*100]);if(cin>0)Q[Q.length-1][1]=can;
+  big=Q.reduce((a,x)=>a+x[1],0);unit='peças';
+  items=[['Tipo',nmT],['Área líquida',f(al,2)+' m²'],...Q.map(([n,q,pc])=>[n+' ('+f(pc,1)+'%)',f(q,0)+' un',1]),['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]];
+  top=[[Q[0][0].split(' ').slice(0,2).join(' '),f(Q[0][1],0)],['Meio-bloco',f(Q[1][1],0)],...Q.slice(2).filter(x=>x[1]>0).map(x=>[x[0].split(' ')[0]+(x[0].includes(' T ')?' T':x[0].includes('×34')?' 34':x[0].includes('×44')?' 44':''),f(x[1],0)]),['Argamassa',f(arg,2)+' m³']];
+  html=`<p class="note">Divisão pela proporção do pedido padrão (2.290 inteiros, 200 meios, 100 blocos 34, 80 blocos T e 300 canaletas)${cin>0?'; canaletas pelos '+f(cin,1)+' m de cinta/verga':''}. Ajuste as porcentagens em Ajustes.</p>`;
+  txt=Q.map(([n,q])=>n+': '+f(q,0)+' un');
+ }else{
+  items=[['Tipo',nmT],['Área de parede',f(ap,2)+' m²'],['Vãos descontados',f(av,2)+' m²'],['Área líquida',f(al,2)+' m²'],['Blocos por m²',f(pm2,2)],['Canaletas (cintas e vergas)',f(can,0)+' un'],['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]];
+  top=tot>0?[['Argamassa',f(arg,2)+' m³'],...(can>0?[['Canaletas',f(can,0)+' un']]:[]),['Área',f(al,1)+' m²']]:null;
+ }
+ out('blocos',{top,title:'Blocos · '+nmT,cap:(fam?'Peças':'Blocos')+' com '+f(pe,1)+'% de perda',big:f(big,0),unit,items,html,txt,note:fam?'':'Meio-blocos e blocos de amarração dependem da paginação: confira no projeto de alvenaria.'});
 }
 
 /* ---------- traços ---------- */
 const REF_TR=[
+ {id:'ref-20',nome:'Concreto 20 MPa (1:2:4)',tipo:'Concreto',uso:'1 saco de cimento, 4 latas de areia, 8 latas de brita',cim:1,cal:0,are:4,bri:8,agu:28,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
+ {id:'ref-25',nome:'Concreto 25 MPa (1:2:3)',tipo:'Concreto',uso:'1 saco de cimento, 4 latas de areia, 6 latas de brita',cim:1,cal:0,are:4,bri:6,agu:26,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
+ {id:'ref-30',nome:'Concreto 30 MPa (1:2:2,5)',tipo:'Concreto',uso:'1 saco de cimento, 4 latas de areia, 5 latas de brita',cim:1,cal:0,are:4,bri:5,agu:24,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
+ {id:'ref-35',nome:'Concreto 35 MPa (1:1,5:3)',tipo:'Concreto',uso:'1 saco de cimento, 3 latas de areia, 6 latas de brita',cim:1,cal:0,are:3,bri:6,agu:22,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
  {id:'ref-est',nome:'Concreto estrutural (vigas, pilares, lajes)',tipo:'Concreto',uso:'Peças estruturais, aprox. 20–25 MPa',cim:1,cal:0,are:4,bri:5.5,agu:25,ads:[],ren:0},
  {id:'ref-fund',nome:'Concreto baldrame e sapata',tipo:'Concreto',uso:'Fundação rasa e baldrame',cim:1,cal:0,are:5,bri:6.5,agu:30,ads:[],ren:0},
  {id:'ref-magro',nome:'Concreto magro (lastro)',tipo:'Concreto',uso:'Lastro de fundo de vala e sapata',cim:1,cal:0,are:8,bri:11,agu:36,ads:[],ren:0},
@@ -1892,6 +1929,7 @@ function sub(col,cb){let ok=false;const tm=setTimeout(()=>{if(!ok&&col==='tracos
  const NAMES={vao:'Portas e janelas a descontar',hcon:'Conexões (opcional)'};
  $$('.pane').forEach(p=>{const k=p.id.slice(2);if(['inicio','calculadora','historico','tracos','materiais'].includes(k))return;
   const col=p.querySelector('.grid>div:first-child');if(!col)return;
+  if(k==='blocos'){const l=p.querySelector('[data-s="bTipo"]');if(l){const c=document.createElement('div');c.className='card';c.innerHTML='<div class="fields"></div>';const lb=l.closest('label');lb.style.gridColumn='1/-1';lb.firstChild.textContent='Tipo de bloco';c.firstChild.append(lb);col.prepend(c)}}
   /* blocos secundários (vãos, conexões) num item recolhido próprio */
   Object.keys(NAMES).forEach(key=>{const pf=col.querySelector('#pf-'+key);if(!pf)return;const lst=col.querySelector('#pl-'+key);const lc=lst&&lst.closest('.card');
    const d=document.createElement('details');d.className='card sub';d.innerHTML=`<summary>${NAMES[key]}<span class="sbn" id="sbn-${key}"></span></summary>`;pf.before(d);

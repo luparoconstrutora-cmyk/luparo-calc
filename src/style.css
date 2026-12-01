@@ -486,3 +486,8 @@ details.sub .card{box-shadow:none;background:var(--bg)}
 html{background:var(--navy)}
 .sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--navy);z-index:35;pointer-events:none}
 body{min-height:100dvh}
+
+.rsel{display:flex;flex-direction:row;align-items:center;gap:8px;margin:8px 0 2px;color:#c9d6ec;font-size:15px}
+.rsel select{flex:1;min-height:42px;background:rgba(255,255,255,.12);color:#fff;border:0;font-weight:600}
+.rsel select option{color:#11203b;background:#fff}
+.vzres .rsel,.shp .rsel{color:var(--mut)}.vzres .rsel select,.shp .rsel select{background:var(--card);color:var(--ink)}

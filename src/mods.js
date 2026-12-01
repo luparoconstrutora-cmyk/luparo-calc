@@ -48,19 +48,43 @@ function cCorte(){
 }
 
 /* ---------- blocos ---------- */
-const BT=[['est14','Estrutural 14×19×39',39,19,14,70],['est19','Estrutural 19×19×39',39,19,19,70],['est14m','Estrutural 14×19×29',29,19,14,70],['ved9','Concreto vedação 9×19×39',39,19,9,100],['ved11','Concreto vedação 11,5×19×39',39,19,11.5,100],['cer9','Cerâmico 9×19×19',19,19,9,100],['cer11','Cerâmico 11,5×14×24',24,14,11.5,100],['cer14','Cerâmico 14×19×29',29,19,14,100],['cus','Personalizado']];
+const BT=[['est14','Estrutural de concreto 14×19×39',39,19,14,70,'39'],['est19','Estrutural de concreto 19×19×39',39,19,19,70,'39'],['est14m','Estrutural de concreto 14×19×29',29,19,14,70,'29'],['ecer39','Estrutural cerâmico 14×19×39',39,19,14,70,'39'],['ecer29','Estrutural cerâmico 14×19×29',29,19,14,70,'29'],['ved9','Concreto vedação 9×19×39',39,19,9,100],['ved11','Concreto vedação 11,5×19×39',39,19,11.5,100],['cer9','Tijolo baiano 9×19×19',19,19,9,100],['bai29','Tijolo baiano 9×19×29',29,19,9,100],['cer11','Tijolo baiano 11,5×14×24',24,14,11.5,100],['cer14','Cerâmico vedação 14×19×29',29,19,14,100],['cus','Personalizado']];
+/* divisão do pedido padrão Luparo (bloco estrutural família 39): 2.290 inteiros, 200 meios (19), 100 blocos 34, 80 blocos T 54, 300 canaletas */
+const BPCT={bPi:77.1,bPm:6.73,bPa:3.37,bPt:2.69,bPc:10.1};
 $('#bTipo').innerHTML=BT.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 let ARG=0;
 function cBlocos(){
  const ap=sum('parede'),av=sum('vao'),al=Math.max(0,ap-av),L=N('bL'),H=N('bH'),E=N('bE'),j=N('bJ'),pe=N('bP');
  const pm2=L>0&&H>0?10000/((L+j)*(H+j)):0,tot=ceil(al*pm2*(1+pe/100));
- const can=L>0?ceil(N('bCinta')*100/(L+j)*(1+pe/100)):0;
+ const cin=N('bCinta'),can=L>0?ceil(cin*100/(L+j)*(1+pe/100)):0;
  const vm2=(1/((H+j)/100)+1/((L+j)/100))*(j/100)*(E/100)*(N('bFat')/100),arg=al*vm2*1.1;ARG=arg;
- out('blocos',{top:tot>0?[['Argamassa',f(arg,2)+' m³'],...(can>0?[['Canaletas',f(can,0)+' un']]:[]),['Área',f(al,1)+' m²']]:null,title:'Blocos',cap:'Blocos com '+f(pe,1)+'% de perda',big:f(tot,0),unit:'blocos',items:[['Área de parede',f(ap,2)+' m²'],['Vãos descontados',f(av,2)+' m²'],['Área líquida',f(al,2)+' m²'],['Blocos por m²',f(pm2,2)],['Canaletas (cintas e vergas)',f(can,0)+' un'],['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]],note:'Meio-blocos e blocos de amarração dependem da paginação: confira no projeto de alvenaria.'});
+ const bt=BT.find(x=>x[0]===V('bTipo')),fam=bt&&bt[6]&&Math.round(L)===bt[2]?bt[6]:null,nmT=bt&&bt[0]!=='cus'?bt[1]:'Personalizado';
+ const P=k=>{const v=V(k);return v!==undefined&&v!==null&&String(v).trim()!==''?Math.max(0,num(v)):BPCT[k]};
+ let big=tot,unit='blocos',items,top,html='',txt=[];
+ if(fam&&tot>0){
+  /* peças da família e porcentagem do pedido; com cinta/verga informada, a canaleta sai pelos metros */
+  const T=fam==='39'?[['Bloco inteiro '+f(E,0)+'×19×39',39,P('bPi')],['Meio-bloco '+f(E,0)+'×19×19',19,P('bPm')],['Bloco '+f(E,0)+'×19×34',34,P('bPa')],['Bloco T '+f(E,0)+'×19×54',54,P('bPt')],['Canaleta '+f(E,0)+'×19×39',39,cin>0?0:P('bPc')]]
+   :[['Bloco inteiro '+f(E,0)+'×19×29',29,P('bPi')],['Meio-bloco '+f(E,0)+'×19×14',14,P('bPm')],['Bloco '+f(E,0)+'×19×44 (amarração)',44,P('bPa')+P('bPt')],['Canaleta '+f(E,0)+'×19×29',29,cin>0?0:P('bPc')]];
+  const sp=T.reduce((a,x)=>a+x[2],0),eq=T.reduce((a,x)=>a+x[2]*x[1]/L,0),Np=eq>0?tot*sp/eq:0;
+  const Q=T.map(x=>[x[0],sp>0?ceil(Np*x[2]/sp):0,x[2]/(sp||1)*100]);if(cin>0)Q[Q.length-1][1]=can;
+  big=Q.reduce((a,x)=>a+x[1],0);unit='peças';
+  items=[['Tipo',nmT],['Área líquida',f(al,2)+' m²'],...Q.map(([n,q,pc])=>[n+' ('+f(pc,1)+'%)',f(q,0)+' un',1]),['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]];
+  top=[[Q[0][0].split(' ').slice(0,2).join(' '),f(Q[0][1],0)],['Meio-bloco',f(Q[1][1],0)],...Q.slice(2).filter(x=>x[1]>0).map(x=>[x[0].split(' ')[0]+(x[0].includes(' T ')?' T':x[0].includes('×34')?' 34':x[0].includes('×44')?' 44':''),f(x[1],0)]),['Argamassa',f(arg,2)+' m³']];
+  html=`<p class="note">Divisão pela proporção do pedido padrão (2.290 inteiros, 200 meios, 100 blocos 34, 80 blocos T e 300 canaletas)${cin>0?'; canaletas pelos '+f(cin,1)+' m de cinta/verga':''}. Ajuste as porcentagens em Ajustes.</p>`;
+  txt=Q.map(([n,q])=>n+': '+f(q,0)+' un');
+ }else{
+  items=[['Tipo',nmT],['Área de parede',f(ap,2)+' m²'],['Vãos descontados',f(av,2)+' m²'],['Área líquida',f(al,2)+' m²'],['Blocos por m²',f(pm2,2)],['Canaletas (cintas e vergas)',f(can,0)+' un'],['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]];
+  top=tot>0?[['Argamassa',f(arg,2)+' m³'],...(can>0?[['Canaletas',f(can,0)+' un']]:[]),['Área',f(al,1)+' m²']]:null;
+ }
+ out('blocos',{top,title:'Blocos · '+nmT,cap:(fam?'Peças':'Blocos')+' com '+f(pe,1)+'% de perda',big:f(big,0),unit,items,html,txt,note:fam?'':'Meio-blocos e blocos de amarração dependem da paginação: confira no projeto de alvenaria.'});
 }
 
 /* ---------- traços ---------- */
 const REF_TR=[
+ {id:'ref-20',nome:'Concreto 20 MPa (1:2:4)',tipo:'Concreto',uso:'1 saco de cimento, 4 latas de areia, 8 latas de brita',cim:1,cal:0,are:4,bri:8,agu:28,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
+ {id:'ref-25',nome:'Concreto 25 MPa (1:2:3)',tipo:'Concreto',uso:'1 saco de cimento, 4 latas de areia, 6 latas de brita',cim:1,cal:0,are:4,bri:6,agu:26,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
+ {id:'ref-30',nome:'Concreto 30 MPa (1:2:2,5)',tipo:'Concreto',uso:'1 saco de cimento, 4 latas de areia, 5 latas de brita',cim:1,cal:0,are:4,bri:5,agu:24,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
+ {id:'ref-35',nome:'Concreto 35 MPa (1:1,5:3)',tipo:'Concreto',uso:'1 saco de cimento, 3 latas de areia, 6 latas de brita',cim:1,cal:0,are:3,bri:6,agu:22,ads:[{n:'Vedalit',q:100,u:'ml'}],ren:0},
  {id:'ref-est',nome:'Concreto estrutural (vigas, pilares, lajes)',tipo:'Concreto',uso:'Peças estruturais, aprox. 20–25 MPa',cim:1,cal:0,are:4,bri:5.5,agu:25,ads:[],ren:0},
  {id:'ref-fund',nome:'Concreto baldrame e sapata',tipo:'Concreto',uso:'Fundação rasa e baldrame',cim:1,cal:0,are:5,bri:6.5,agu:30,ads:[],ren:0},
  {id:'ref-magro',nome:'Concreto magro (lastro)',tipo:'Concreto',uso:'Lastro de fundo de vala e sapata',cim:1,cal:0,are:8,bri:11,agu:36,ads:[],ren:0},

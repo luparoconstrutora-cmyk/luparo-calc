@@ -6,6 +6,7 @@
  const NAMES={vao:'Portas e janelas a descontar',hcon:'Conexões (opcional)'};
  $$('.pane').forEach(p=>{const k=p.id.slice(2);if(['inicio','calculadora','historico','tracos','materiais'].includes(k))return;
   const col=p.querySelector('.grid>div:first-child');if(!col)return;
+  if(k==='blocos'){const l=p.querySelector('[data-s="bTipo"]');if(l){const c=document.createElement('div');c.className='card';c.innerHTML='<div class="fields"></div>';const lb=l.closest('label');lb.style.gridColumn='1/-1';lb.firstChild.textContent='Tipo de bloco';c.firstChild.append(lb);col.prepend(c)}}
   /* blocos secundários (vãos, conexões) num item recolhido próprio */
   Object.keys(NAMES).forEach(key=>{const pf=col.querySelector('#pf-'+key);if(!pf)return;const lst=col.querySelector('#pl-'+key);const lc=lst&&lst.closest('.card');
    const d=document.createElement('details');d.className='card sub';d.innerHTML=`<summary>${NAMES[key]}<span class="sbn" id="sbn-${key}"></span></summary>`;pf.before(d);
