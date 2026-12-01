@@ -19,7 +19,7 @@ function ISO(){
   sh.push(`<text x="${fx(tx)}" y="${fx(ty)}" text-anchor="middle" transform="rotate(${fx(ang)} ${fx(tx)} ${fx(ty)})">${txt}</text>`);pts.push([tx-w/2,ty-12],[tx+w/2,ty+12])}
  const dim=(a,b,txt,side)=>dim2(P(...a),P(...b),txt,side);
  function svg(pad=6){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
-  return `<svg class="iso" viewBox="${fx(x0-pad)} ${fx(y0-pad)} ${fx(x1-x0+2*pad)} ${fx(y1-y0+2*pad)}" stroke="var(--sk)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${sh.join('')}</svg>`}
+  return `<svg class="iso" viewBox="${fx(x0-pad)} ${fx(y0-pad)} ${fx(x1-x0+2*pad)} ${fx(y1-y0+2*pad)}" stroke="var(--sk)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${sh.join('')}</svg>`}
  return {P,poly,line,box,dim,dim2,svg,G,raw:s=>sh.push(s),pts};
 }
 const OR='var(--or)';
