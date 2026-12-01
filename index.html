@@ -5,6 +5,7 @@
 <link rel="icon" href="/icon-192.png">
 <meta name="theme-color" content="#0e2147">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Luparo Calc">
 <title>Calculadora de Obra Luparo</title>
@@ -495,6 +496,11 @@ details.sub .card{box-shadow:none;background:var(--bg)}
 .vzres .rdet summary,.shp .rdet summary{color:var(--mut)}
 .vzres .rdet>div{background:var(--card)}
 
+/* faixa da hora/bateria sempre azul (iPhone e Android) */
+html{background:var(--navy)}
+.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--navy);z-index:35;pointer-events:none}
+body{min-height:100dvh}
+
 </style>
 <script>addEventListener('error',function(e){setTimeout(function(){if(document.querySelector('.tile')||document.getElementById('falha'))return;var d=document.createElement('div');d.id='falha';d.style.cssText='position:fixed;inset:0;z-index:99;background:#0e2147;color:#fff;font:16px/1.5 sans-serif;padding:60px 24px;text-align:center';d.innerHTML='<h2 style="margin:0 0 10px;font-size:26px">O app não abriu</h2><p>Toque em Recarregar. Se continuar, use Limpar dados deste aparelho: apaga só as medidas digitadas neste celular. O Histórico e os traços no banco não são afetados.</p><p><button id="fR" style="font:600 17px sans-serif;padding:12px 18px;border-radius:12px;border:0;background:#f58a1f;color:#fff;margin:6px">Recarregar</button><button id="fL" style="font:600 17px sans-serif;padding:12px 18px;border-radius:12px;border:1px solid #fff;background:none;color:#fff;margin:6px">Limpar dados deste aparelho</button></p><p style="opacity:.55;font-size:12px"></p>';d.lastChild.textContent=String(e.message||'');document.body.appendChild(d);document.getElementById('fR').onclick=function(){location.reload()};document.getElementById('fL').onclick=function(){try{localStorage.removeItem('luparo-calc-v1')}catch(x){}location.reload()}},400)});
 </script>
@@ -711,6 +717,7 @@ details.sub .card{box-shadow:none;background:var(--bg)}
  </div><p class="hint">Consumo em: <span id="mf-base"></span></p><p class="status err" id="mf-err"></p>
  <div class="acts"><button class="pri" id="mf-save">Salvar</button><button id="mf-x">Cancelar</button></div></div>
  <div id="matList"></div></div></section><section class="pane" id="p-historico"><header class="mh"><div class="in"><button class="ib" data-back aria-label="Voltar"><span data-ic="back"></span></button><div><h2>Histórico</h2><p>Cálculos salvos da equipe</p></div><button class="ib" data-go="inicio" aria-label="Início"><span data-ic="home"></span></button></div><svg class="curve" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q200 -6 400 22V46H0Z" fill="var(--bg)"/><path d="M0 30Q120 8 230 10" stroke="#f58a1f" stroke-width="4" fill="none"/></svg></header><div class="body"><p class="status" id="histSt"></p><div class="tr-list" id="histList"></div></div></section>
+<div class="sbar" aria-hidden="true"></div>
 <div class="sumbar" id="sumbar" hidden><span id="sbT"></span><button id="sbGo">Ver resultado</button></div>
 <nav class="nav" aria-label="Navegação"><a href="#inicio"><span data-ic="home"></span>Início</a><a href="#historico"><span data-ic="hist"></span>Histórico</a><a href="#calculadora" class="fab" aria-label="Calculadora"><span data-ic="calc"></span><i>Calcular</i></a><a href="#tracos"><span data-ic="traco"></span>Traços</a><a href="#materiais"><span data-ic="list"></span>Materiais</a></nav>
 <div class="sheet" id="voz" hidden><div class="shbg" data-vzx="1"></div><div class="shp" role="dialog" aria-modal="true" aria-label="Lançar por voz"><div class="shh"><span></span></div><div id="vzBody"></div></div></div>

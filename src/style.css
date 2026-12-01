@@ -481,3 +481,8 @@ details.sub .card{box-shadow:none;background:var(--bg)}
 .vzres .pill,.shp .pill{background:var(--card);color:var(--mut)}.vzres .pill b,.shp .pill b{color:var(--ink)}
 .vzres .rdet summary,.shp .rdet summary{color:var(--mut)}
 .vzres .rdet>div{background:var(--card)}
+
+/* faixa da hora/bateria sempre azul (iPhone e Android) */
+html{background:var(--navy)}
+.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--navy);z-index:35;pointer-events:none}
+body{min-height:100dvh}

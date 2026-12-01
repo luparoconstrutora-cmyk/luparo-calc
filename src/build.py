@@ -64,6 +64,7 @@ html=f'''<!DOCTYPE html>
 __FALLBACK__
 </head><body>
 {''.join(panes).replace('__CURVE__',CURVE)}
+<div class="sbar" aria-hidden="true"></div>
 <div class="sumbar" id="sumbar" hidden><span id="sbT"></span><button id="sbGo">Ver resultado</button></div>
 <nav class="nav" aria-label="Navegação"><a href="#inicio"><span data-ic="home"></span>Início</a><a href="#historico"><span data-ic="hist"></span>Histórico</a><a href="#calculadora" class="fab" aria-label="Calculadora"><span data-ic="calc"></span><i>Calcular</i></a><a href="#tracos"><span data-ic="traco"></span>Traços</a><a href="#materiais"><span data-ic="list"></span>Materiais</a></nav>
 <div class="sheet" id="voz" hidden><div class="shbg" data-vzx="1"></div><div class="shp" role="dialog" aria-modal="true" aria-label="Lançar por voz"><div class="shh"><span></span></div><div id="vzBody"></div></div></div>
@@ -83,7 +84,7 @@ s=html
 def R(a,b):
     global s
     assert a in s,a[:60];s=s.replace(a,b,1)
-R('<title>','<link rel="manifest" href="/manifest.webmanifest">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="icon" href="/icon-192.png">\n<meta name="theme-color" content="#0e2147">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Luparo Calc">\n<title>')
+R('<title>','<link rel="manifest" href="/manifest.webmanifest">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="icon" href="/icon-192.png">\n<meta name="theme-color" content="#0e2147">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Luparo Calc">\n<title>')
 R('/* ---------- banco ---------- */',rd('sb.js')+'\n/* ---------- banco ---------- */')
 R("try{DB=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){DB=null}","DB=SB;")
 R("'Sem permissão para salvar (peça acesso de Colaborador).'","'Código da equipe incorreto: nada foi salvo.'")
