@@ -1500,24 +1500,30 @@ function vzLabel(it){const P=PF[it.k];if(!P)return it.k;const nm=P.name(it.t)+(i
  return `<b>${esc(nm)}</b><small>${sp.f.map(([f,kind])=>{const fl=F.find(x=>x[0]===f)||[f,f];const u=kind==='area'?'m²':'m';
   return it.v[f]!=null?`${esc(fl[1])} ${esc(it.v[f])} ${u}${it.dflt.includes(f)?' (padrão)':''}`:`<span class="warn">${esc(fl[1])} ?</span>`}).join(' · ')}${it.q>1?' · '+it.q+'×':''}</small>`}
 function vzShow(html){const sh=$('#voz');$('#vzBody').innerHTML=html;if(sh.hidden){sh.hidden=false;document.body.classList.add('noscroll');requestAnimationFrame(()=>sh.classList.add('on'))}}
-function vzClose(){vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const sh=$('#voz');if(!sh||sh.hidden)return;sh.classList.remove('on');document.body.classList.remove('noscroll');setTimeout(()=>{sh.hidden=true},200)}
+function vzClose(){clearTimeout(vzTimer);vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const sh=$('#voz');if(!sh||sh.hidden)return;sh.classList.remove('on');document.body.classList.remove('noscroll');setTimeout(()=>{sh.hidden=true},200)}
 const VZ_EX={conc:'"laje cinco por quatro, dez centímetros e duas vigas de seis metros, quatorze por quarenta"',parede:'"parede doze por dois e oitenta, duas portas oitenta por dois e dez"',reb:'"parede oito por dois e setenta e parede cinco por dois e setenta"',amb:'"sala cinco por quatro, cozinha três por três e meio"',esc:'"vala vinte metros, quarenta por cinquenta e aterro trinta metros quadrados, vinte centímetros"',forro:'"sala cinco por quatro e quarto três por três"',azu:'"banheiro perímetro oito, altura dois e sessenta"',tela:'"laje dez por quatro"',lpre:'"laje vão quatro, largura três"',home:'"laje cinco por quatro dez centímetros, parede doze por dois e oitenta e piso da sala cinco por quatro"'};
-function vzStart(ctx){vzCtx=ctx;vzCtxT=ctx==='conc'?cTipo():ctx==='esc'?PF.esc.type():null;const ex=VZ_EX[ctx||'home'];
- if(!VZ_SR){vzEdit('',`Este celular não liberou o reconhecimento de voz aqui. Escreva a frase abaixo do jeito que falaria, por exemplo ${ex}.`);return}
- vzShow(`<div class="vzl"><div class="vzmic on">${MICI}</div><p class="vzst">Ouvindo… fale as medidas e toque em Pronto</p><p class="vztx" id="vzTx"></p><p class="hint">Exemplo: ${ex}</p><div class="acts"><button class="pri full" id="vzStop">Pronto</button><button class="full" data-vzx="1">Cancelar</button></div></div>`);
- vzBuf='';vzLive='';vzOn=true;vzListen();}
+const VZ_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const VZ_APP=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const VZ_KB='Toque no campo abaixo e depois no <b>microfone do teclado</b> para ditar. Fale do jeito do canteiro e toque em Entender.';
+let vzTimer=null;
+function vzStart(ctx){vzCtx=ctx;vzCtxT=ctx==='conc'?cTipo():ctx==='esc'?PF.esc.type():null;const ex=VZ_EX[ctx||'home'];clearTimeout(vzTimer);
+ /* sem reconhecimento no navegador, ou iPhone com app instalado (onde ele não funciona): usa o ditado do teclado */
+ if(!VZ_SR||(VZ_IOS&&VZ_APP())){vzEdit('',VZ_KB,ex);return}
+ vzShow(`<div class="vzl"><div class="vzmic on">${MICI}</div><p class="vzst" id="vzSt">Ouvindo… fale as medidas e toque em Pronto</p><p class="vztx" id="vzTx"></p></div><textarea id="vzIn" class="vzin" rows="2" placeholder="ou toque aqui e use o microfone do teclado"></textarea><p class="hint">Exemplo: ${ex}</p><div class="acts"><button class="pri full" id="vzStop">Pronto</button><button class="full" data-vzx="1">Cancelar</button></div>`);
+ vzBuf='';vzLive='';vzOn=true;vzListen();
+ vzTimer=setTimeout(()=>{if(vzOn&&!vzText()){vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const st=$('#vzSt'),m=$('.vzmic');if(m)m.classList.remove('on');if(st)st.innerHTML='Não consegui ouvir pelo app neste celular. '+VZ_KB}},7000)}
 let vzBuf='',vzLive='',vzOn=false;
 const vzText=()=>(vzBuf+' '+vzLive).replace(/\s+/g,' ').trim();
 /* ouve em trechos curtos e reinicia sozinho até tocar em Pronto: funciona igual no Android e no iPhone */
-function vzListen(){if(!vzOn)return;let r;try{r=new VZ_SR();r.lang='pt-BR';r.interimResults=true;r.continuous=false;r.maxAlternatives=1}catch(e){vzOn=false;vzEdit(vzText(),'Não foi possível usar o microfone aqui. Escreva a frase:');return}
+function vzListen(){if(!vzOn)return;let r;try{r=new VZ_SR();r.lang='pt-BR';r.interimResults=true;r.continuous=false;r.maxAlternatives=1}catch(e){vzOn=false;vzEdit(vzText(),VZ_KB);return}
  vzRec=r;
  r.onresult=e=>{if(vzRec!==r)return;let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){vzBuf+=' '+x[0].transcript;vzLive=''}else tmp+=x[0].transcript}if(tmp)vzLive=tmp;const el=$('#vzTx');if(el)el.textContent=vzText()};
- r.onerror=e=>{if(vzRec!==r)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){vzOn=false;vzRec=null;vzEdit(vzText(),e.error==='audio-capture'?'O microfone não está disponível. Escreva a frase:':'O microfone não foi liberado. Libere nas permissões do navegador ou escreva a frase:')}
-  else if(e.error==='network'){vzOn=false;vzRec=null;vzEdit(vzText(),'O reconhecimento de voz precisa de internet. Escreva a frase:')}};
+ r.onerror=e=>{if(vzRec!==r)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){vzOn=false;vzRec=null;vzEdit(vzText(),e.error==='audio-capture'?'O microfone não está disponível pelo app. '+VZ_KB:'O microfone não foi liberado para o app. '+VZ_KB)}
+  else if(e.error==='network'){vzOn=false;vzRec=null;vzEdit(vzText(),'Sem internet o app não ouve. '+VZ_KB)}};
  r.onend=()=>{if(vzRec!==r)return;if(vzLive){vzBuf+=' '+vzLive;vzLive=''}if(vzOn)setTimeout(vzListen,120)};
  try{r.start()}catch(e){setTimeout(()=>{if(vzOn&&vzRec===r)vzListen()},400)}}
-function vzStopNow(){vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const t=vzText();t?vzDone(t):vzEdit('','Não ouvi nada. Tente de novo ou escreva a frase:')}
-function vzEdit(t,msg){vzShow(`<p class="vzst">${esc(msg)}</p><textarea id="vzIn" class="vzin" rows="3" placeholder="laje cinco por quatro, dez centímetros">${esc(t)}</textarea><div class="acts"><button class="pri full" id="vzGo">Entender</button><button data-vzx="1" class="full">Cancelar</button></div>`);setTimeout(()=>{const i=$('#vzIn');if(i)i.focus()},250)}
+function vzStopNow(){clearTimeout(vzTimer);vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const typed=(($('#vzIn')||{}).value||'').trim(),t=[vzText(),typed].filter(Boolean).join(' ');t?vzDone(t):vzEdit('','Não ouvi nada. '+VZ_KB)}
+function vzEdit(t,msg,ex){clearTimeout(vzTimer);vzShow(`<p class="vzst">${msg}</p>${ex?`<p class="hint">Exemplo: ${ex}</p>`:''}<textarea id="vzIn" class="vzin" rows="3" placeholder="laje cinco por quatro, dez centímetros">${esc(t)}</textarea><div class="acts"><button class="pri full" id="vzGo">Entender</button><button data-vzx="1" class="full">Cancelar</button></div>`);setTimeout(()=>{const i=$('#vzIn');if(i)i.focus()},250)}
 function vzDone(t){vzItems=vzParse(t,vzCtx,vzCtxT);const ok=vzItems.filter(i=>!i.miss.length);
  vzShow(`<p class="vzst">Entendi assim. Confira antes de lançar:</p><textarea id="vzIn" class="vzin" rows="2" aria-label="Frase reconhecida">${esc(t)}</textarea><button class="add" id="vzGo">Corrigi a frase: entender de novo</button>
  <div class="vzlst">${vzItems.length?vzItems.map((it,i)=>`<label class="vzit${it.miss.length?' bad':''}"><input type="checkbox" data-vzi="${i}" ${it.miss.length?'disabled':'checked'}><span>${vzLabel(it)}${it.miss.length?'<small class="warn">Faltou medida: corrija a frase ou lance digitando.</small>':''}</span><i>${VZ_PN[it.k]||''}</i></label>`).join(''):'<p class="empty">Não encontrei medidas na frase. Comece pelo nome da peça: laje, viga, parede, piso, sala…</p>'}</div>
