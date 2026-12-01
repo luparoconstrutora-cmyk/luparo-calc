@@ -45,6 +45,7 @@ dentro do Claude, não vai para o repositório).
 | `src/mods.js` | Estribos, Corte, Alvenaria, Traços, Betoneira, Pintura, Piso, Telhado |
 | `src/pf.js` | formulário "lançar e confirmar" e barra de total |
 | `src/novos.js` | Escavação, Malha, Laje pré-moldada, Escada, Impermeabilização, Azulejo, Forro, Elétrica, Hidráulica, cadastro de Materiais e a tela inicial |
+| `src/voz.js` | lançar por voz: entende várias peças numa frase e lança em cada cálculo |
 | `src/novos_panes.py` | campos das telas novas |
 | `src/calc.js` | Calculadora (comum e por peça) |
 | `src/app2.js` | capa, navegação, histórico, botões |

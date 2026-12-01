@@ -8,7 +8,7 @@ def rd(f):return open(os.path.join(D,f),encoding='utf-8').read()
 P=json.loads(rd('panes.json'))
 A=rd('base.js');F=rd('motor.js');I=rd('forms.js');init=rd('init.js')
 iso=rd('iso.js');a1=rd('app1.js');a2=rd('app2.js');Dm=rd('mods.js')
-js=A+iso+a1+Dm+rd('pf.js')+rd('novos.js')+F+a2+rd('calc.js')+I+init
+js=A+iso+a1+Dm+rd('pf.js')+rd('novos.js')+rd('voz.js')+F+a2+rd('calc.js')+I+init
 logo=base64.b64encode(open(os.path.join(D,'logo.png'),'rb').read()).decode()
 logosvg=rd('logo.svg').replace('<svg ','<svg class="hlogo" role="img" aria-label="Luparo Engenharia e Construção" ',1)
 def res(k,extra=''):
@@ -22,7 +22,7 @@ EXTRA={'estribos':'<button class="pri full" data-send="estribos">Mandar para o c
 AM={'estribos':'estribos','corte':'corte','blocos':'blocos','betoneira':'betoneira','pintura':'pintura','piso':'cer','telhado':'telhado'}
 panes=[]
 panes.append(f'''<section class="pane" id="p-inicio"><header class="hh2"><div class="in"><div class="hrow">{logosvg}<div><small id="hGreet">Olá</small><h1>O que vamos calcular?</h1></div></div>
-<label class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="homeQ" placeholder="Buscar: tijolo, fio, manta, escada…" aria-label="Buscar cálculo" autocomplete="off"></label><button class="inst" id="instBtn" hidden>Instalar no computador</button></div></header>
+<label class="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="homeQ" placeholder="Buscar: tijolo, fio, manta, escada…" aria-label="Buscar cálculo" autocomplete="off"><button class="mic hm" data-mic="home" aria-label="Lançar por voz" type="button"><span data-ic="mic"></span></button></label><button class="inst" id="instBtn" hidden>Instalar no computador</button></div></header>
 <div class="wrap"><div id="home"></div></div></section>''')
 panes.append(f'''<section class="pane" id="p-concreto">{head('Concreto','Calcule o volume e os materiais necessários')}<div class="body">
 <nav class="seg" id="seg" aria-label="Tipo de peça"></nav><div class="unit"></div>
@@ -66,6 +66,7 @@ __FALLBACK__
 {''.join(panes).replace('__CURVE__',CURVE)}
 <div class="sumbar" id="sumbar" hidden><span id="sbT"></span><button id="sbGo">Ver resultado</button></div>
 <nav class="nav" aria-label="Navegação"><a href="#inicio"><span data-ic="home"></span>Início</a><a href="#historico"><span data-ic="hist"></span>Histórico</a><a href="#calculadora" class="fab" aria-label="Calculadora"><span data-ic="calc"></span><i>Calcular</i></a><a href="#tracos"><span data-ic="traco"></span>Traços</a><a href="#materiais"><span data-ic="list"></span>Materiais</a></nav>
+<div class="sheet" id="voz" hidden><div class="shbg" data-vzx="1"></div><div class="shp" role="dialog" aria-modal="true" aria-label="Lançar por voz"><div class="shh"><span></span></div><div id="vzBody"></div></div></div>
 <div class="sheet" id="sheet" hidden><div class="shbg" data-shx="1"></div><div class="shp" role="dialog" aria-modal="true" aria-label="Resultado"><div class="shh"><span></span></div><div id="shBody" class="rb"></div><div class="acts"><button class="nv" id="shShare"><span data-ic="share"></span>Compartilhar</button><button id="shFull">Ver tela completa</button><button class="full" data-shx="1">Fechar</button></div></div></div>
 <script>
 {js.replace("const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];","const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];")}
