@@ -99,10 +99,10 @@ const VZ_KB='Toque no campo abaixo e depois no <b>microfone do teclado</b> para 
 let vzTimer=null;
 function vzStart(ctx){vzCtx=ctx;vzCtxT=ctx==='conc'?cTipo():ctx==='esc'?PF.esc.type():null;const ex=VZ_EX[ctx||'home'];clearTimeout(vzTimer);
  /* sem reconhecimento no navegador, ou iPhone com app instalado (onde ele não funciona): usa o ditado do teclado */
- if(!VZ_SR||(VZ_IOS&&VZ_APP())){vzEdit('',VZ_KB,ex);return}
+ if(!VZ_SR){vzEdit('',VZ_KB,ex);return}
  vzShow(`<div class="vzl"><div class="vzmic on">${MICI}</div><p class="vzst" id="vzSt">Ouvindo… fale as medidas e toque em Pronto</p><p class="vztx" id="vzTx"></p></div><textarea id="vzIn" class="vzin" rows="2" placeholder="ou toque aqui e use o microfone do teclado"></textarea><p class="hint">Exemplo: ${ex}</p><div class="acts"><button class="pri full" id="vzStop">Pronto</button><button class="full" data-vzx="1">Cancelar</button></div>`);
  vzBuf='';vzLive='';vzOn=true;vzListen();
- vzTimer=setTimeout(()=>{if(vzOn&&!vzText()){vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const st=$('#vzSt'),m=$('.vzmic');if(m)m.classList.remove('on');if(st)st.innerHTML='Não consegui ouvir pelo app neste celular. '+VZ_KB}},7000)}
+ vzTimer=setTimeout(()=>{if(vzOn&&!vzText()&&!(($('#vzIn')||{}).value||'').trim()){vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const st=$('#vzSt'),m=$('.vzmic');if(m)m.classList.remove('on');if(st)st.innerHTML='Não consegui ouvir pelo app neste celular. '+VZ_KB}},9000)}
 let vzBuf='',vzLive='',vzOn=false;
 const vzText=()=>(vzBuf+' '+vzLive).replace(/\s+/g,' ').trim();
 /* ouve em trechos curtos e reinicia sozinho até tocar em Pronto: funciona igual no Android e no iPhone */
