@@ -1436,9 +1436,12 @@ function vzKw(w,ctx){const s=w.replace(/(es|s)$/,''),b=w.replace(/s$/,'');
  if(b==='laje')return ctx==='lpre'?{k:'lpre',t:'lpre'}:ctx==='tela'?{k:'tela',t:'tela'}:{k:'conc',t:'laje'};
  if(b==='viga')return {k:'conc',t:'viga'};if(s==='pilar'||b==='pilar')return {k:'conc',t:'pilar'};if(b==='sapata')return {k:'conc',t:'sapata'};
  if(b==='baldrame')return ctx==='esc'?{k:'esc',t:'vala',d:'Baldrame'}:{k:'conc',t:'baldrame'};if(b==='contrapiso')return {k:'conc',t:'piso'};if(b==='broca'||b==='estaca')return {k:'conc',t:'broca'};
- if(b==='parede'||b==='muro')return ctx==='reb'?{k:'reb',t:'reb'}:ctx==='azu'?{k:'azu',t:'azu'}:{k:'parede',t:'parede'};
+ if(['parede','muro','alvenaria','bloco','tijolo'].includes(b)||w==='paredes')return ctx==='reb'?{k:'reb',t:'reb'}:ctx==='azu'?{k:'azu',t:'azu'}:{k:'parede',t:'parede'};
  if(ctx!=='lpre'&&(w==='vao'||w==='vaos'||b==='porta'||b==='janela'))return {k:'vao',t:'vao',d:b==='porta'?'Porta':b==='janela'?'Janela':''};
- if(b==='piso')return {k:'amb',t:'amb'};if(w==='forro')return {k:'forro',t:'forro'};if(b==='azulejo')return {k:'azu',t:'azu'};
+ if(['reboco','emboco','chapisco','revestimento'].includes(b))return {k:'reb',t:'reb'};
+ if(['piso','ceramica','porcelanato'].includes(b))return ctx==='azu'?{k:'azu',t:'azu'}:{k:'amb',t:'amb'};
+ if(b==='gesso')return {k:'forro',t:'forro'};
+ if(b==='escavacao')return {k:'esc',t:'vala'};if(w==='forro')return {k:'forro',t:'forro'};if(b==='azulejo')return {k:'azu',t:'azu'};
  if(b==='vala')return {k:'esc',t:'vala'};if(b==='cava')return {k:'esc',t:'cava'};if(w==='aterro')return {k:'esc',t:'aterro'};if(w==='corte'&&ctx==='esc')return {k:'esc',t:'corte'};
  if(b==='tela')return {k:'tela',t:'tela'};
  if(w in VZ_ROOMS){const k=ctx==='forro'?'forro':ctx==='azu'?'azu':'amb';return {k,t:k,room:VZ_ROOMS[w]}}
@@ -1457,8 +1460,8 @@ function vzTok(s){const w=vzNorm(s).split(' ').filter(Boolean),out=[];const isN=
   out.push({n:v,w:t});i=j-1}
  /* "dois e oitenta" = 2,80 · "dois vírgula oito" = 2,8 · "dois metros e oitenta" = 2,80 · "e meio" = ,5 */
  const r=[];for(let i=0;i<out.length;i++){const a=out[i];
-  if(typeof a==='object'&&Number.isInteger(a.n)){let k=i+1,mu=null;if(out[k]==='metros'||out[k]==='metro'){mu=out[k];k++}
-   if((out[k]==='e'||out[k]==='virgula')&&typeof out[k+1]==='object'&&!['cm','centimetros','centimetro','mm','milimetros'].includes(out[k+2])){const b=out[k+1];
+  if(typeof a==='object'&&Number.isInteger(a.n)){let k=i+1,mu=null;if(out[k]==='metros'||out[k]==='metro'||out[k]==='m'){mu=out[k];k++}
+   if((out[k]==='e'||out[k]==='virgula')&&typeof out[k+1]==='object'&&!['cm','centimetros','centimetro','mm','milimetros'].includes(out[k+2])&&!(out[k+2]==='e'&&typeof out[k+3]==='object')&&!(mu&&out[k+1].n<10)){const b=out[k+1];
     if(b.w==='meio'||b.w==='meia'){r.push({n:a.n+0.5,w:a.w});if(mu)r.push(mu);i=k+1;continue}
     if(Number.isInteger(b.n)&&b.n<1000){const d=b.w&&/^\d+$/.test(b.w)?b.w.length:String(b.n).length;r.push({n:a.n+b.n/Math.pow(10,d),w:a.w});if(mu)r.push(mu);i=k+1;continue}}}
   r.push(a)}
@@ -1526,7 +1529,7 @@ function vzStopNow(){clearTimeout(vzTimer);vzOn=false;const r=vzRec;vzRec=null;t
 function vzEdit(t,msg,ex){clearTimeout(vzTimer);vzShow(`<p class="vzst">${msg}</p>${ex?`<p class="hint">Exemplo: ${ex}</p>`:''}<textarea id="vzIn" class="vzin" rows="3" placeholder="laje cinco por quatro, dez centímetros">${esc(t)}</textarea><div class="acts"><button class="pri full" id="vzGo">Entender</button><button data-vzx="1" class="full">Cancelar</button></div>`);setTimeout(()=>{const i=$('#vzIn');if(i)i.focus()},250)}
 function vzDone(t){vzItems=vzParse(t,vzCtx,vzCtxT);const ok=vzItems.filter(i=>!i.miss.length);
  vzShow(`<p class="vzst">Entendi assim. Confira antes de lançar:</p><textarea id="vzIn" class="vzin" rows="2" aria-label="Frase reconhecida">${esc(t)}</textarea><button class="add" id="vzGo">Corrigi a frase: entender de novo</button>
- <div class="vzlst">${vzItems.length?vzItems.map((it,i)=>`<label class="vzit${it.miss.length?' bad':''}"><input type="checkbox" data-vzi="${i}" ${it.miss.length?'disabled':'checked'}><span>${vzLabel(it)}${it.miss.length?'<small class="warn">Faltou medida: corrija a frase ou lance digitando.</small>':''}</span><i>${VZ_PN[it.k]||''}</i></label>`).join(''):'<p class="empty">Não encontrei medidas na frase. Comece pelo nome da peça: laje, viga, parede, piso, sala…</p>'}</div>
+ <div class="vzlst">${vzItems.length?vzItems.map((it,i)=>`<label class="vzit${it.miss.length?' bad':''}"><input type="checkbox" data-vzi="${i}" ${it.miss.length?'disabled':'checked'}><span>${vzLabel(it)}${it.miss.length?'<small class="warn">Faltou medida: corrija a frase ou lance digitando.</small>':''}</span><i>${VZ_PN[it.k]||''}</i></label>`).join(''):'<p class="empty">Não entendi qual peça é. Comece pelo nome: laje, viga, pilar, parede ou alvenaria, reboco, piso, sala, forro, vala… e depois as medidas.</p>'}</div>
  <div class="acts">${ok.length?`<button class="pri full" id="vzOk">✓ Lançar ${ok.length} ${ok.length>1?'itens':'item'}</button>`:''}<button id="vzAgain">${MICI}Falar de novo</button><button data-vzx="1">Cancelar</button></div>`)}
 function vzApply(){const sel=$$('[data-vzi]').filter(c=>c.checked).map(c=>vzItems[+c.dataset.vzi]).filter(it=>it&&!it.miss.length);if(!sel.length)return;const C={};
  sel.forEach(it=>{const P=PF[it.k],row={desc:it.desc,...P.def(it.t),...it.v,q:String(it.q),t:it.t};if(it.desc)row.desc=it.desc;S.rows[it.k].push(row);C[it.k]=(C[it.k]||0)+1});
