@@ -417,3 +417,11 @@ input,select,textarea{font-weight:600}
 .vzit i{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
 .vzgo{display:flex;justify-content:space-between;gap:10px;background:var(--tint);border:0;border-radius:14px;text-align:left}
 #voz .acts button svg{width:20px;height:20px}
+
+.vzheard{color:var(--mut);font-style:italic;margin:-4px 0 8px}
+.vzres{background:var(--bg);border-radius:18px;padding:12px 14px;margin:12px 0}
+.vzres h4{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 4px}
+.vzres .rb{padding:0}.vzres .rb .big{font-size:48px}
+.vzres .vzgo{width:100%;margin-top:8px;background:var(--card)}
+.vzcf{justify-content:center;margin-top:6px;font-size:15px;color:var(--mut)}
+.vzit.vzr{grid-template-columns:minmax(0,1fr) auto}

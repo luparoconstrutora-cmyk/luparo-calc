@@ -115,16 +115,24 @@ function vzListen(){if(!vzOn)return;let r;try{r=new VZ_SR();r.lang='pt-BR';r.int
  try{r.start()}catch(e){setTimeout(()=>{if(vzOn&&vzRec===r)vzListen()},400)}}
 function vzStopNow(){clearTimeout(vzTimer);vzOn=false;const r=vzRec;vzRec=null;try{r&&r.abort()}catch(e){}const typed=(($('#vzIn')||{}).value||'').trim(),t=[vzText(),typed].filter(Boolean).join(' ');t?vzDone(t):vzEdit('','Não ouvi nada. '+VZ_KB)}
 function vzEdit(t,msg,ex){clearTimeout(vzTimer);vzShow(`<p class="vzst">${msg}</p>${ex?`<p class="hint">Exemplo: ${ex}</p>`:''}<textarea id="vzIn" class="vzin" rows="3" placeholder="laje cinco por quatro, dez centímetros">${esc(t)}</textarea><div class="acts"><button class="pri full" id="vzGo">Entender</button><button data-vzx="1" class="full">Cancelar</button></div>`);setTimeout(()=>{const i=$('#vzIn');if(i)i.focus()},250)}
-function vzDone(t){vzItems=vzParse(t,vzCtx,vzCtxT);const ok=vzItems.filter(i=>!i.miss.length);
+let vzHeard='',VZ_UNDO=[];
+function vzDone(t){vzHeard=t;vzItems=vzParse(t,vzCtx,vzCtxT);const ok=vzItems.filter(i=>!i.miss.length);
+ if(ok.length&&!S.v.vzConf){vzApply(ok);return}
  vzShow(`<p class="vzst">Entendi assim. Confira antes de lançar:</p><textarea id="vzIn" class="vzin" rows="2" aria-label="Frase reconhecida">${esc(t)}</textarea><button class="add" id="vzGo">Corrigi a frase: entender de novo</button>
  <div class="vzlst">${vzItems.length?vzItems.map((it,i)=>`<label class="vzit${it.miss.length?' bad':''}"><input type="checkbox" data-vzi="${i}" ${it.miss.length?'disabled':'checked'}><span>${vzLabel(it)}${it.miss.length?'<small class="warn">Faltou medida: corrija a frase ou lance digitando.</small>':''}</span><i>${VZ_PN[it.k]||''}</i></label>`).join(''):'<p class="empty">Não entendi qual peça é. Comece pelo nome: laje, viga, pilar, parede ou alvenaria, reboco, piso, sala, forro, vala… e depois as medidas.</p>'}</div>
- <div class="acts">${ok.length?`<button class="pri full" id="vzOk">✓ Lançar ${ok.length} ${ok.length>1?'itens':'item'}</button>`:''}<button id="vzAgain">${MICI}Falar de novo</button><button data-vzx="1">Cancelar</button></div>`)}
-function vzApply(){const sel=$$('[data-vzi]').filter(c=>c.checked).map(c=>vzItems[+c.dataset.vzi]).filter(it=>it&&!it.miss.length);if(!sel.length)return;const C={};
- sel.forEach(it=>{const P=PF[it.k],row={desc:it.desc,...P.def(it.t),...it.v,q:String(it.q),t:it.t};if(it.desc)row.desc=it.desc;S.rows[it.k].push(row);C[it.k]=(C[it.k]||0)+1});
+ <div class="acts">${ok.length?`<button class="pri full" id="vzOk">✓ Lançar ${ok.length} ${ok.length>1?'itens':'item'}</button>`:''}<button id="vzAgain">${MICI}Falar de novo</button><button data-vzx="1">Cancelar</button></div>${vzConfBox()}`)}
+const vzConfBox=()=>`<label class="ck vzcf"><input type="checkbox" id="vzConf" ${S.v.vzConf?'checked':''}> Conferir a lista antes de lançar</label>`;
+function vzApply(list){const sel=list||$$('[data-vzi]').filter(c=>c.checked).map(c=>vzItems[+c.dataset.vzi]).filter(it=>it&&!it.miss.length);if(!sel.length)return;const C={};VZ_UNDO=[];
+ sel.forEach(it=>{const P=PF[it.k],row={desc:it.desc,...P.def(it.t),...it.v,q:String(it.q),t:it.t};if(it.desc)row.desc=it.desc;S.rows[it.k].push(row);VZ_UNDO.push([it.k,row]);C[it.k]=(C[it.k]||0)+1});
  Object.keys(C).forEach(k=>{FLASH[k]=S.rows[k].length-1;renderList(k)});if(C.conc)renderSeg();save();calc();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
- const here=location.hash.slice(1),panes=[...new Set(Object.keys(C).map(k=>VZ_PANE[k]))];
- if(panes.length===1&&panes[0]===here){vzClose();return}
- vzShow(`<p class="vzst">✓ ${sel.length} ${sel.length>1?'itens lançados':'item lançado'}</p><div class="vzlst">${Object.entries(C).map(([k,n])=>`<button class="vzgo" data-vzgo="${VZ_PANE[k]}"><span>${VZ_PN[k]}</span><b>${n} ${n>1?'itens':'item'} · ver resultado</b></button>`).join('')}</div><div class="acts"><button class="full" data-vzx="1">Fechar</button></div>`)}
+ const panes=[...new Set(Object.keys(C).map(k=>VZ_PANE[k]))],bad=vzItems.filter(i=>i.miss.length);
+ vzShow(`<p class="vzst">✓ ${sel.length} ${sel.length>1?'itens lançados':'item lançado'}</p><p class="vzheard">“${esc(vzHeard)}”</p>
+ <div class="vzlst">${sel.map(it=>`<div class="vzit vzr"><span>${vzLabel(it)}</span><i>${VZ_PN[it.k]||''}</i></div>`).join('')}</div>
+ ${bad.length?`<p class="warn">Não entendi ${bad.length} ${bad.length>1?'trechos':'trecho'}: faltou medida. Use Desfazer e fale de novo, ou lance digitando.</p>`:''}
+ ${panes.map(pn=>{const r=$('#r-'+pn);return r?`<div class="vzres"><h4>${esc((HALL.find(x=>x[0]===pn)||[pn,pn])[1].replace('­',''))}</h4><div class="rb">${r.innerHTML}</div><button class="vzgo" data-vzgo="${pn}"><span>Abrir o cálculo completo</span><b>›</b></button></div>`:''}).join('')}
+ <div class="acts"><button class="pri full" data-vzx="1">Fechar</button><button id="vzAgain">${MICI}Falar mais</button><button id="vzUndo">Desfazer</button></div>${vzConfBox()}`)}
+function vzUndo(){const K=new Set();VZ_UNDO.forEach(([k,row])=>{S.rows[k]=S.rows[k].filter(r=>r!==row);K.add(k)});VZ_UNDO=[];K.forEach(k=>renderList(k));if(K.has('conc'))renderSeg();save();calc();
+ vzEdit(vzHeard,'Desfeito. Corrija a frase abaixo e toque em Entender, ou fale de novo.')}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-vzx]');if(!b)return;const d=b.dataset;
  if(d.mic){vzStart(d.mic==='home'?null:(d.mic==='conc'||d.mic==='esc'?d.mic:VZ_CTX[location.hash.slice(1)]||d.mic))}
  else if(d.vzx)vzClose();
@@ -132,5 +140,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-vzx
  else if(b.id==='vzGo'){const t=($('#vzIn')||{}).value||'';if(t.trim())vzDone(t.trim())}
  else if(b.id==='vzAgain')vzStart(vzCtx);
  else if(b.id==='vzOk')vzApply();
+ else if(b.id==='vzUndo')vzUndo();
  else if(d.vzgo){vzClose();go(d.vzgo)}});
 addEventListener('hashchange',vzClose);
+
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='vzConf'){S.v.vzConf=e.target.checked;save()}});

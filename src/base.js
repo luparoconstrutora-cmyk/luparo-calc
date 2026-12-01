@@ -21,7 +21,7 @@ const ROWS={
 const SAMPLE={};
 let S={v:{},rows:{}};
 try{const j=JSON.parse(localStorage.getItem('luparo-calc-v1')||'null');if(j&&j.v&&j.rows)S=j}catch(e){}
-for(const k in ROWS) if(!Array.isArray(S.rows[k])) S.rows[k]=JSON.parse(JSON.stringify(SAMPLE[k]||(ROWS[k].def?[ROWS[k].def]:[])));
+for(const k in ROWS) if(!Array.isArray(S.rows[k])) S.rows[k]=JSON.parse(JSON.stringify(SAMPLE[k]||(ROWS[k].def&&k!=='vao'?[ROWS[k].def]:[])));
 if(!S.v.pSel||typeof S.v.pSel!=='object') S.v.pSel={};
 /* tira os valores de exemplo que vinham nas versões antigas */
 if(!S.v.semEx){try{const EX={corte:[['Viga V1','10','420','8'],['Viga V2','10','310','8'],['Arranque','10','150','12']],parede:[['Paredes externas','32','2.8','1'],['Paredes internas','18','2.8','1']],vao:[['Portas','0.8','2.1','5'],['Janelas','1.2','1.0','4']],amb:[['Sala e cozinha','6','5','1'],['Quartos','3','3','2']]};
