@@ -1,8 +1,10 @@
 /* ---------- saída ---------- */
-const TXT={},LAST={};
+const TXT={},LAST={},RDO={};document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.rd)RDO[d.dataset.rd]=d.open},true);
 const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
 function out(id,o){
- $('#r-'+id).innerHTML=`<div class="cap">${o.cap}</div><div class="big">${o.big}<small>${o.unit||''}</small></div>${o.chip||''}${(o.items||[]).map(([l,v,s])=>`<div class="it${s?' s':''}"><span>${l}</span><b>${v}</b></div>`).join('')}${o.html||''}${o.note?`<p class="note">${o.note}</p>`:''}`;
+ const cl=l=>{l=strip(l).replace(/\s*\([^)]*\)\s*/g,' ').split(' · ')[0].trim();return l.length>26?l.slice(0,25)+'…':l};
+ const pills=o.top||(o.items||[]).filter(x=>x[2]).slice(0,4).map(([l,v])=>[cl(l),v]),wn=o.note&&/class="warn"/.test(o.note);
+ $('#r-'+id).innerHTML=`<div class="rtop"><div class="cap">${o.cap}</div><div class="big">${o.big}<small>${o.unit||''}</small></div>${o.chip||''}${pills.length?`<div class="pills">${pills.map(([l,v])=>`<span class="pill">${esc(l)} <b>${v}</b></span>`).join('')}</div>`:''}${wn?`<p class="note">${o.note}</p>`:''}</div>${(o.items||[]).length||o.html||(o.note&&!wn)?`<details class="rdet" data-rd="${id}"${RDO[id]?' open':''}><summary>Ver detalhes</summary><div>${(o.items||[]).map(([l,v,s])=>`<div class="it${s?' s':''}"><span>${l}</span><b>${v}</b></div>`).join('')}${o.html||''}${o.note&&!wn?`<p class="note">${o.note}</p>`:''}</div></details>`:''}`;
  TXT[id]=['LUPARO · '+strip(o.title),strip(o.cap)+': '+strip(o.big)+' '+strip(o.unit||''),...(o.items||[]).map(([l,v])=>strip(l)+': '+strip(v)),...(o.txt||[])].join('\n');
  if(typeof animBig==='function')animBig(id,o.big);
  LAST[id]={big:strip(o.big),unit:strip(o.unit||''),title:strip(o.title),cap:strip(o.cap),bar:o.bar||''};if(typeof updBar==='function')updBar();
@@ -51,9 +53,9 @@ function cConcreto(){
  const pe=N('perdaC'),tp=t*(1+pe/100);CONC=tp;renderList('conc');renderSeg();
  const items=Object.keys(CT).filter(k=>G[k]).map(k=>[CT[k].n+' · '+G[k].n+' peça'+(G[k].n>1?'s':''),f(G[k].v,3)+' m³']);
  if(fo>0)items.push(['Fôrma (laterais e fundo)',f(fo,1)+' m²']);
- const tr=TR.find(x=>x.id===V('concTraco'))||TR[0];let html='',txt=[];
- if(tr&&tp>0){const m=tp*1000/rendL(tr),q=x=>num(x)*m;const cim=ceil(q(tr.cim)),are=q(tr.are)*BALDE/1000,bri=q(tr.bri)*BALDE/1000;
+ const tr=TR.find(x=>x.id===V('concTraco'))||TR[0];let html='',txt=[],top=null;
+ if(tr&&tp>0){const m=tp*1000/rendL(tr),q=x=>num(x)*m;const cim=ceil(q(tr.cim)),are=q(tr.are)*BALDE/1000,bri=q(tr.bri)*BALDE/1000;top=[['Cimento',cim+' sacos'],['Areia',f(are,2)+' m³'],['Brita',f(bri,2)+' m³']];
   html=`<h4>Materiais necessários</h4><div class="mats"><div>${MAT.cim}<span>Cimento</span><b>${cim} sacos</b><small>(50 kg)</small></div><div>${MAT.are}<span>Areia</span><b>${f(are,2)} m³</b><small>${f(q(tr.are),0)} baldes</small></div><div>${MAT.bri}<span>Brita</span><b>${f(bri,2)} m³</b><small>${f(q(tr.bri),0)} baldes</small></div></div><p class="extra">Traço: ${esc(tr.nome)} · água ≈ ${f(q(tr.agu),0)} L${num(tr.cal)?' · cal '+f(q(tr.cal),1)+' sacos':''}${(tr.ads||[]).filter(a=>a&&a.n&&num(a.q)).map(a=>' · '+esc(a.n)+' '+f(q(a.q),1)+' '+esc(a.u||'')).join('')}</p>`;
   txt=['Materiais ('+strip(tr.nome)+'): cimento '+cim+' sacos, areia '+f(are,2)+' m³, brita '+f(bri,2)+' m³, água '+f(q(tr.agu),0)+' L']}
- out('concreto',{title:'Cubicagem de concreto',cap:'Volume de todas as peças',big:f(t,2),unit:'m³ de concreto',chip:`<div class="chip">Com ${f(pe,1)}% de perda: <b>${f(tp,2)} m³</b></div>`,items,html,bar:'com perda '+f(tp,2)+' m³',txt:['Total com perda: '+f(tp,2)+' m³',...txt],note:t>0?'':'Lance as medidas das peças para calcular.'});
+ out('concreto',{top:top?[['Com perda',f(tp,2)+' m³'],...top]:null,title:'Cubicagem de concreto',cap:'Volume de todas as peças',big:f(t,2),unit:'m³ de concreto',chip:top?'':`<div class="chip">Com ${f(pe,1)}% de perda: <b>${f(tp,2)} m³</b></div>`,items,html,bar:'com perda '+f(tp,2)+' m³',txt:['Total com perda: '+f(tp,2)+' m³',...txt],note:t>0?'':'Lance as medidas das peças para calcular.'});
 }

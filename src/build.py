@@ -8,7 +8,7 @@ def rd(f):return open(os.path.join(D,f),encoding='utf-8').read()
 P=json.loads(rd('panes.json'))
 A=rd('base.js');F=rd('motor.js');I=rd('forms.js');init=rd('init.js')
 iso=rd('iso.js');a1=rd('app1.js');a2=rd('app2.js');Dm=rd('mods.js')
-js=A+iso+a1+Dm+rd('pf.js')+rd('novos.js')+rd('voz.js')+F+a2+rd('calc.js')+I+init
+js=A+iso+a1+Dm+rd('pf.js')+rd('novos.js')+rd('voz.js')+F+a2+rd('calc.js')+I+rd('enxuto.js')+init
 logo=base64.b64encode(open(os.path.join(D,'logo.png'),'rb').read()).decode()
 logosvg=rd('logo.svg').replace('<svg ','<svg class="hlogo" role="img" aria-label="Luparo Engenharia e Construção" ',1)
 def res(k,extra=''):

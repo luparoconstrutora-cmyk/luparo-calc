@@ -439,6 +439,62 @@ input,select,textarea{font-weight:600}
 .vzcf{justify-content:center;margin-top:6px;font-size:15px;color:var(--mut)}
 .vzit.vzr{grid-template-columns:minmax(0,1fr) auto}
 
+/* ================= telas enxutas ================= */
+.mh{padding:calc(env(safe-area-inset-top) + 12px) max(4vw,12px) 14px;border-radius:0}
+.mh h2{font-size:26px;text-align:left}.mh p{display:none}
+.mh .in{grid-template-columns:44px minmax(0,1fr) 44px}
+.mh .ib{width:44px;height:44px;min-height:44px}
+.pane .grid{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:760px;margin:0 auto}
+.pane .grid>.res{order:-1;position:static;margin:0 0 14px;background:var(--navy);color:#fff;border-radius:0 0 26px 26px;box-shadow:none}
+.pane .body{padding-top:0}
+.pane .body>.grid>.res{margin-left:calc(-1 * max(4vw,12px));margin-right:calc(-1 * max(4vw,12px))}
+.res .rh{display:none}
+.res .rb{padding:2px max(5vw,18px) 16px}
+.res .rtop .cap{color:#a9bddb;font-size:15px}
+.res .rtop .big{color:#fff;margin:0 0 8px;font-size:clamp(44px,12vw,58px)}
+.res .rtop .big small{color:#f8b26a}
+.res .rtop .chip{background:rgba(255,255,255,.1);color:#c9d6ec;margin:0 0 8px}.res .rtop .chip b{color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.pill{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 10px;font-size:15px;color:#c9d6ec}
+.pill b{color:#fff;white-space:nowrap}
+.res .rtop .note{color:#ffcf9e}.res .rtop .note .warn{color:#ffcf9e}
+.rdet{margin-top:8px}
+.rdet summary{min-height:36px;color:#c9d6ec;font-size:15px;list-style:none;display:flex;align-items:center;gap:6px}
+.rdet summary::-webkit-details-marker{display:none}.rdet summary::after{content:"›";transform:rotate(90deg);font-size:20px}.rdet[open] summary::after{transform:rotate(-90deg)}
+.rdet>div{background:var(--card);color:var(--ink);border-radius:16px;padding:8px 14px 12px;margin-top:6px}
+.res .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.res .acts button{flex:1 1 40%;min-height:44px;border-radius:12px;font-size:15px}
+.res .acts .full{flex-basis:100%}
+.res .acts .ol{background:rgba(255,255,255,.1);border:0;color:#fff}.res .acts .nv{background:rgba(255,255,255,.1);color:#fff}
+.res .acts button:not(.pri):not(.ol):not(.nv){background:rgba(255,255,255,.1);color:#fff;border:0}
+.res .savebox input{background:#fff;color:#11203b}.res .toast{color:#9fe1b8}
+.res .copybox{color:#11203b;background:#fff}
+.sumbar,body.hasbar .sumbar{display:none!important}
+body.hasbar{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+/* formulário e lista mais curtos */
+.pf h3{font-size:19px}
+.pf .pfv{padding:7px 12px;margin-top:8px;font-size:15px}
+.pfb{margin-top:8px}
+.tot{display:none}
+.card .hh{font-size:17px;color:var(--mut)}
+.lst{gap:4px}.li{padding:4px 4px 4px 12px}.li small{font-size:13.5px}
+/* itens recolhidos */
+details.card{padding:0 16px}
+details.card>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;color:var(--mut);font-weight:600;font-size:15px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.aj>summary b{color:var(--navy2);flex:none}details.aj>summary b{color:light-dark(var(--navy2),#9cc2ff)}
+details.card[open]{padding-bottom:10px}
+details.card .card.flat{box-shadow:none;padding:6px 0;margin:0;background:transparent}
+details.sub>summary::after{content:"+";font-size:22px;color:var(--or)}details.sub[open]>summary::after{content:"−"}
+details.sub .card{box-shadow:none;background:var(--bg)}
+.ajb>.unit{margin:6px 0 10px}
+.pane .seg{margin-top:0}
+.pane .grid>div:first-child>.seg{margin:0 0 12px}
+.vzres .pill,.shp .pill{background:var(--card);color:var(--mut)}.vzres .pill b,.shp .pill b{color:var(--ink)}
+.vzres .rdet summary,.shp .rdet summary{color:var(--mut)}
+.vzres .rdet>div{background:var(--card)}
+
 </style>
 <script>addEventListener('error',function(e){setTimeout(function(){if(document.querySelector('.tile')||document.getElementById('falha'))return;var d=document.createElement('div');d.id='falha';d.style.cssText='position:fixed;inset:0;z-index:99;background:#0e2147;color:#fff;font:16px/1.5 sans-serif;padding:60px 24px;text-align:center';d.innerHTML='<h2 style="margin:0 0 10px;font-size:26px">O app não abriu</h2><p>Toque em Recarregar. Se continuar, use Limpar dados deste aparelho: apaga só as medidas digitadas neste celular. O Histórico e os traços no banco não são afetados.</p><p><button id="fR" style="font:600 17px sans-serif;padding:12px 18px;border-radius:12px;border:0;background:#f58a1f;color:#fff;margin:6px">Recarregar</button><button id="fL" style="font:600 17px sans-serif;padding:12px 18px;border-radius:12px;border:1px solid #fff;background:none;color:#fff;margin:6px">Limpar dados deste aparelho</button></p><p style="opacity:.55;font-size:12px"></p>';d.lastChild.textContent=String(e.message||'');document.body.appendChild(d);document.getElementById('fR').onclick=function(){location.reload()};document.getElementById('fL').onclick=function(){try{localStorage.removeItem('luparo-calc-v1')}catch(x){}location.reload()}},400)});
 </script>
@@ -789,10 +845,12 @@ const IC={
  calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0" stroke-linecap="round"/></svg>'
 };
 /* ---------- saída ---------- */
-const TXT={},LAST={};
+const TXT={},LAST={},RDO={};document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.rd)RDO[d.dataset.rd]=d.open},true);
 const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
 function out(id,o){
- $('#r-'+id).innerHTML=`<div class="cap">${o.cap}</div><div class="big">${o.big}<small>${o.unit||''}</small></div>${o.chip||''}${(o.items||[]).map(([l,v,s])=>`<div class="it${s?' s':''}"><span>${l}</span><b>${v}</b></div>`).join('')}${o.html||''}${o.note?`<p class="note">${o.note}</p>`:''}`;
+ const cl=l=>{l=strip(l).replace(/\s*\([^)]*\)\s*/g,' ').split(' · ')[0].trim();return l.length>26?l.slice(0,25)+'…':l};
+ const pills=o.top||(o.items||[]).filter(x=>x[2]).slice(0,4).map(([l,v])=>[cl(l),v]),wn=o.note&&/class="warn"/.test(o.note);
+ $('#r-'+id).innerHTML=`<div class="rtop"><div class="cap">${o.cap}</div><div class="big">${o.big}<small>${o.unit||''}</small></div>${o.chip||''}${pills.length?`<div class="pills">${pills.map(([l,v])=>`<span class="pill">${esc(l)} <b>${v}</b></span>`).join('')}</div>`:''}${wn?`<p class="note">${o.note}</p>`:''}</div>${(o.items||[]).length||o.html||(o.note&&!wn)?`<details class="rdet" data-rd="${id}"${RDO[id]?' open':''}><summary>Ver detalhes</summary><div>${(o.items||[]).map(([l,v,s])=>`<div class="it${s?' s':''}"><span>${l}</span><b>${v}</b></div>`).join('')}${o.html||''}${o.note&&!wn?`<p class="note">${o.note}</p>`:''}</div></details>`:''}`;
  TXT[id]=['LUPARO · '+strip(o.title),strip(o.cap)+': '+strip(o.big)+' '+strip(o.unit||''),...(o.items||[]).map(([l,v])=>strip(l)+': '+strip(v)),...(o.txt||[])].join('\n');
  if(typeof animBig==='function')animBig(id,o.big);
  LAST[id]={big:strip(o.big),unit:strip(o.unit||''),title:strip(o.title),cap:strip(o.cap),bar:o.bar||''};if(typeof updBar==='function')updBar();
@@ -841,11 +899,11 @@ function cConcreto(){
  const pe=N('perdaC'),tp=t*(1+pe/100);CONC=tp;renderList('conc');renderSeg();
  const items=Object.keys(CT).filter(k=>G[k]).map(k=>[CT[k].n+' · '+G[k].n+' peça'+(G[k].n>1?'s':''),f(G[k].v,3)+' m³']);
  if(fo>0)items.push(['Fôrma (laterais e fundo)',f(fo,1)+' m²']);
- const tr=TR.find(x=>x.id===V('concTraco'))||TR[0];let html='',txt=[];
- if(tr&&tp>0){const m=tp*1000/rendL(tr),q=x=>num(x)*m;const cim=ceil(q(tr.cim)),are=q(tr.are)*BALDE/1000,bri=q(tr.bri)*BALDE/1000;
+ const tr=TR.find(x=>x.id===V('concTraco'))||TR[0];let html='',txt=[],top=null;
+ if(tr&&tp>0){const m=tp*1000/rendL(tr),q=x=>num(x)*m;const cim=ceil(q(tr.cim)),are=q(tr.are)*BALDE/1000,bri=q(tr.bri)*BALDE/1000;top=[['Cimento',cim+' sacos'],['Areia',f(are,2)+' m³'],['Brita',f(bri,2)+' m³']];
   html=`<h4>Materiais necessários</h4><div class="mats"><div>${MAT.cim}<span>Cimento</span><b>${cim} sacos</b><small>(50 kg)</small></div><div>${MAT.are}<span>Areia</span><b>${f(are,2)} m³</b><small>${f(q(tr.are),0)} baldes</small></div><div>${MAT.bri}<span>Brita</span><b>${f(bri,2)} m³</b><small>${f(q(tr.bri),0)} baldes</small></div></div><p class="extra">Traço: ${esc(tr.nome)} · água ≈ ${f(q(tr.agu),0)} L${num(tr.cal)?' · cal '+f(q(tr.cal),1)+' sacos':''}${(tr.ads||[]).filter(a=>a&&a.n&&num(a.q)).map(a=>' · '+esc(a.n)+' '+f(q(a.q),1)+' '+esc(a.u||'')).join('')}</p>`;
   txt=['Materiais ('+strip(tr.nome)+'): cimento '+cim+' sacos, areia '+f(are,2)+' m³, brita '+f(bri,2)+' m³, água '+f(q(tr.agu),0)+' L']}
- out('concreto',{title:'Cubicagem de concreto',cap:'Volume de todas as peças',big:f(t,2),unit:'m³ de concreto',chip:`<div class="chip">Com ${f(pe,1)}% de perda: <b>${f(tp,2)} m³</b></div>`,items,html,bar:'com perda '+f(tp,2)+' m³',txt:['Total com perda: '+f(tp,2)+' m³',...txt],note:t>0?'':'Lance as medidas das peças para calcular.'});
+ out('concreto',{top:top?[['Com perda',f(tp,2)+' m³'],...top]:null,title:'Cubicagem de concreto',cap:'Volume de todas as peças',big:f(t,2),unit:'m³ de concreto',chip:top?'':`<div class="chip">Com ${f(pe,1)}% de perda: <b>${f(tp,2)} m³</b></div>`,items,html,bar:'com perda '+f(tp,2)+' m³',txt:['Total com perda: '+f(tp,2)+' m³',...txt],note:t>0?'':'Lance as medidas das peças para calcular.'});
 }
 /* ---------- estribos ---------- */
 let EST=null;
@@ -905,7 +963,7 @@ function cBlocos(){
  const pm2=L>0&&H>0?10000/((L+j)*(H+j)):0,tot=ceil(al*pm2*(1+pe/100));
  const can=L>0?ceil(N('bCinta')*100/(L+j)*(1+pe/100)):0;
  const vm2=(1/((H+j)/100)+1/((L+j)/100))*(j/100)*(E/100)*(N('bFat')/100),arg=al*vm2*1.1;ARG=arg;
- out('blocos',{title:'Blocos',cap:'Blocos com '+f(pe,1)+'% de perda',big:f(tot,0),unit:'blocos',items:[['Área de parede',f(ap,2)+' m²'],['Vãos descontados',f(av,2)+' m²'],['Área líquida',f(al,2)+' m²'],['Blocos por m²',f(pm2,2)],['Canaletas (cintas e vergas)',f(can,0)+' un'],['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]],note:'Meio-blocos e blocos de amarração dependem da paginação: confira no projeto de alvenaria.'});
+ out('blocos',{top:tot>0?[['Argamassa',f(arg,2)+' m³'],...(can>0?[['Canaletas',f(can,0)+' un']]:[]),['Área',f(al,1)+' m²']]:null,title:'Blocos',cap:'Blocos com '+f(pe,1)+'% de perda',big:f(tot,0),unit:'blocos',items:[['Área de parede',f(ap,2)+' m²'],['Vãos descontados',f(av,2)+' m²'],['Área líquida',f(al,2)+' m²'],['Blocos por m²',f(pm2,2)],['Canaletas (cintas e vergas)',f(can,0)+' un'],['Argamassa de assentamento (+10%)',f(arg,3)+' m³',1]],note:'Meio-blocos e blocos de amarração dependem da paginação: confira no projeto de alvenaria.'});
 }
 
 /* ---------- traços ---------- */
@@ -1036,13 +1094,14 @@ const rbList=()=>{const L=TR.filter(t=>t.tipo==='Argamassa'||t.tipo==='Chapisco'
 function pickRbTraco(tipo){const L=rbList();const want=tipo==='chapisco'?(t=>t.tipo==='Chapisco'):tipo==='externo'?(t=>/imperme/i.test(t.nome)||/reboco/i.test(t.nome)):(t=>/reboco|embo/i.test(t.nome));const c=L.find(want)||L.find(t=>t.tipo==='Argamassa')||L[0];if(c)setS('rbTraco',c.id)}
 function fillRbSel(){const sel=$('#rbTraco');if(!sel)return;const L=rbList(),cur=V('rbTraco');sel.innerHTML=L.map(t=>`<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('');
  if(L.some(t=>t.id===cur))sel.value=cur;else{pickRbTraco(V('rbTipo')||'reboco');sel.value=V('rbTraco')||''}}
-function cReboco(){const A=sum('reb'),esp=N('rbEsp')/100,pe=N('rbPerda'),vol=A*esp*(1+pe/100);RBV=vol;const tipo=V('rbTipo')||'reboco';
+let RBTOP=null;
+function cReboco(){RBTOP=null;const A=sum('reb'),esp=N('rbEsp')/100,pe=N('rbPerda'),vol=A*esp*(1+pe/100);RBV=vol;const tipo=V('rbTipo')||'reboco';
  const tr=TR.find(x=>x.id===V('rbTraco'))||rbList()[0];const items=[['Área a revestir',f(A,2)+' m²'],['Espessura',f(esp*100,1)+' cm'],['Volume de argamassa (com '+f(pe,0)+'% de perda)',f(vol,3)+' m³',1]];let html='',txt=[];
  if(tr&&vol>0){const m=vol*1000/rendL(tr),q=x=>num(x)*m,cim=ceil(q(tr.cim)),are=q(tr.are),ads=(tr.ads||[]).filter(a=>a&&a.n&&num(a.q));
   items.push(['Massadas de 1 saco (traço '+esc(tr.nome)+')',f(m,1)]);
-  const ad=ads[0];html=`<h4>Materiais necessários</h4><div class="mats"><div>${MAT.cim}<span>Cimento</span><b>${cim} sacos</b><small>(50 kg)</small></div><div>${MAT.are}<span>Areia</span><b>${f(are*BALDE/1000,2)} m³</b><small>${f(are,0)} baldes</small></div><div>${MAT.adt}<span>${ad?esc(ad.n):'Água'}</span><b>${ad?f(q(ad.q)*(ad.u==='ml'?0.001:1),1)+' '+(ad.u==='ml'?'L':esc(ad.u)):f(q(tr.agu),0)+' L'}</b><small>${ad?'aditivo':'aprox.'}</small></div></div><p class="extra">Água ≈ ${f(q(tr.agu),0)} L${num(tr.cal)?' · cal '+f(q(tr.cal),1)+' sacos':''}${ads.slice(1).map(a=>' · '+esc(a.n)+' '+f(q(a.q),1)+' '+esc(a.u||'')).join('')}</p>`;
+  const ad=ads[0];RBTOP=[['Cimento',cim+' sacos'],['Areia',f(are*BALDE/1000,2)+' m³']];if(ad)RBTOP.push([ad.n,f(q(ad.q)*(ad.u==='ml'?0.001:1),1)+' '+(ad.u==='ml'?'L':ad.u)]);html=`<h4>Materiais necessários</h4><div class="mats"><div>${MAT.cim}<span>Cimento</span><b>${cim} sacos</b><small>(50 kg)</small></div><div>${MAT.are}<span>Areia</span><b>${f(are*BALDE/1000,2)} m³</b><small>${f(are,0)} baldes</small></div><div>${MAT.adt}<span>${ad?esc(ad.n):'Água'}</span><b>${ad?f(q(ad.q)*(ad.u==='ml'?0.001:1),1)+' '+(ad.u==='ml'?'L':esc(ad.u)):f(q(tr.agu),0)+' L'}</b><small>${ad?'aditivo':'aprox.'}</small></div></div><p class="extra">Água ≈ ${f(q(tr.agu),0)} L${num(tr.cal)?' · cal '+f(q(tr.cal),1)+' sacos':''}${ads.slice(1).map(a=>' · '+esc(a.n)+' '+f(q(a.q),1)+' '+esc(a.u||'')).join('')}</p>`;
   txt=['Cimento: '+cim+' sacos','Areia: '+f(are*BALDE/1000,2)+' m³ ('+f(are,0)+' baldes)',...ads.map(a=>a.n+': '+f(q(a.q),1)+' '+a.u),'Água: '+f(q(tr.agu),0)+' L']}
- out('reboco',{title:RB_N[tipo]||'Reboco',cap:(RB_N[tipo]||'Reboco')+' em '+f(A,1)+' m²',big:f(vol,2),unit:'m³ de argamassa',items,html,txt,bar:f(A,1)+' m² de parede',note:A>0?'Volume = área × espessura. Parede fora de prumo gasta mais: aumente a perda. Rendimento do traço estimado até você informar o medido na obra.':'Lance as paredes para calcular.'});
+ out('reboco',{top:RBTOP,title:RB_N[tipo]||'Reboco',cap:(RB_N[tipo]||'Reboco')+' em '+f(A,1)+' m²',big:f(vol,2),unit:'m³ de argamassa',items,html,txt,bar:f(A,1)+' m² de parede',note:A>0?'Volume = área × espessura. Parede fora de prumo gasta mais: aumente a perda. Rendimento do traço estimado até você informar o medido na obra.':'Lance as paredes para calcular.'});
 }
 /* ---------- lançamento de peças (formulário + lista) ---------- */
 const PF={
@@ -1818,6 +1877,44 @@ function sub(col,cb){let ok=false;const tm=setTimeout(()=>{if(!ok&&col==='tracos
  sub('produtos',(arr,cache)=>{if(arr.length){PR=arr.sort((a,b)=>num(a.o)-num(b.o)||String(a.nome).localeCompare(String(b.nome)));prRef=false}else if(!cache){PR=REF_PR.slice();prRef=true}renderPr()});
 })();
 
+/* ================= TELAS ENXUTAS: resultado no topo, só o essencial, ajustes recolhidos ================= */
+(function(){
+ /* quantos cartões do começo ficam à mostra quando não há formulário de lançamento */
+ const KEEP={betoneira:99,telhado:2,escada:1};
+ const ADV={telhado:['tPm2','tPerda','tRec','tUtil','tModo','tArea','tCum'],escada:['esE','esP','esQ'],lpre:['lpTela']};
+ const NAMES={vao:'Portas e janelas a descontar',hcon:'Conexões (opcional)'};
+ $$('.pane').forEach(p=>{const k=p.id.slice(2);if(['inicio','calculadora','historico','tracos','materiais'].includes(k))return;
+  const col=p.querySelector('.grid>div:first-child');if(!col)return;
+  /* blocos secundários (vãos, conexões) num item recolhido próprio */
+  Object.keys(NAMES).forEach(key=>{const pf=col.querySelector('#pf-'+key);if(!pf)return;const lst=col.querySelector('#pl-'+key);const lc=lst&&lst.closest('.card');
+   const d=document.createElement('details');d.className='card sub';d.innerHTML=`<summary>${NAMES[key]}<span class="sbn" id="sbn-${key}"></span></summary>`;pf.before(d);
+   const sec=d.previousElementSibling;if(sec&&sec.tagName==='H3'&&sec.classList.contains('sec'))sec.remove();
+   d.append(pf);if(lc)d.append(lc)});
+  /* cartões de ajuste: os que vêm depois do formulário, ou além dos primeiros quando não há formulário */
+  const kids=[...col.children],firstPf=kids.findIndex(e=>/^pf-/.test(e.id));let keepN=KEEP[k]!=null?KEEP[k]:0,seen=0;const move=[];
+  kids.forEach((e,i)=>{if(e.matches('details.sub'))return;if(/^pf-/.test(e.id)||e.querySelector('[id^="pl-"]')||e.matches('.tsel,h3.sec')||e.id==='concArt')return;
+   const isCard=e.classList.contains('card'),isLoose=e.matches('p.hint,div.unit');
+   if(!isCard&&!isLoose)return;
+   if(firstPf>=0&&i<firstPf&&isCard&&k!=='forro')return; /* tipo de serviço/laje antes do formulário: fica */
+   if(firstPf<0&&isCard&&seen++<keepN)return;
+   move.push(e)});
+  if(p.id==='p-concreto'){const u=p.querySelector('.body>.unit');if(u)move.unshift(u);const sg=p.querySelector('.body>.seg');if(sg)col.prepend(sg)}
+  /* campos pouco usados dentro dos cartões que ficam à mostra */
+  const adv=(ADV[k]||[]).map(f=>p.querySelector(`[data-s="${f}"]`)).filter(Boolean).map(el=>el.closest('label')).filter(Boolean);
+  const hints=[...col.querySelectorAll('.card p.hint')].filter(h=>!move.some(m=>m.contains(h))&&!h.closest('details.sub'));
+  const inner=[...col.querySelectorAll('.card details')].filter(d=>!move.some(m=>m.contains(d))&&!d.closest('details.sub')&&!d.closest('#pList'));
+  inner.forEach(d=>{const f=d.querySelector('.fields');if(f){f.querySelectorAll('label').forEach(l=>adv.push(l))}d.remove()});
+  if(adv.length||hints.length){const box=document.createElement('div');box.className='card flat';box.innerHTML='<div class="fields"></div>';adv.forEach(l=>{l.style.gridColumn='';box.firstChild.append(l)});hints.forEach(h=>box.append(h));move.unshift(box)}
+  if(!move.length)return;
+  const tit=move.map(e=>{const h=e.querySelector('h3');return h?h.firstChild.textContent.trim():''}).filter(Boolean);
+  const lab=move.flatMap(e=>[...e.querySelectorAll('label')].map(l=>l.firstChild&&l.firstChild.textContent.trim().replace(/\s*\(.*\)/,'').toLowerCase())).filter(Boolean);
+  const sum=(tit.length?tit:lab).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3).join(', ');
+  const d=document.createElement('details');d.className='card aj';d.innerHTML=`<summary><span>Ajustes${sum?': '+esc(sum.charAt(0).toUpperCase()+sum.slice(1)):''}</span><b>Ajustar</b></summary><div class="ajb"></div>`;
+  col.append(d);const box=d.querySelector('.ajb');move.forEach(e=>{if(e.classList.contains('card'))e.classList.add('flat');box.append(e)})});
+ /* contagem nos itens recolhidos */
+ const upd=()=>Object.keys(NAMES).forEach(k=>{const el=$('#sbn-'+k);if(el){const n=(S.rows[k]||[]).length;el.textContent=n?' · '+n:''}});
+ document.addEventListener('click',()=>setTimeout(upd,0));upd();
+})();
 /* ---------- bloqueia zoom (toque duplo e pinça) ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1||(typeof e.scale==='number'&&e.scale!==1))e.preventDefault()},{passive:false});
